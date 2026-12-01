@@ -9,6 +9,7 @@ interface Props {
   publishedTime?: string;
   modifiedTime?: string;
   noindex?: boolean;
+  lang?: string;
 }
 
 const {
@@ -21,6 +22,7 @@ const {
   publishedTime,
   modifiedTime,
   noindex = false,
+  lang = 'de',
 } = Astro.props;
 
 const defaultKeywords = "german iptv, iptv kaufen, bester iptv anbieter, german iptv preise, iptv erfahrungen, iptv senderliste, bundesliga streaming 4k, anti freeze streaming";
@@ -36,6 +38,9 @@ if (!rawCanonical.endsWith('/') && !rawCanonical.split('/').pop()?.includes('.')
 }
 const fullCanonicalURL = rawCanonical;
 const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
+const currentPath = Astro.url.pathname;
+const isHubPage = currentPath === '/' || currentPath === '/en/' || currentPath === '/tr/iptv-satin-al/';
+const ogLocale = lang === 'en' ? 'en_US' : lang === 'tr' ? 'tr_TR' : 'de_DE';
 ---
 
 <!-- Global Metadata -->
@@ -45,13 +50,28 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta name="theme-color" content="#0B0C10" />
 <meta name="color-scheme" content="dark" />
 
-<!-- SEO Canonical & Hreflang Tags (DACH & Global) -->
+<!-- SEO Canonical & Hreflang Tags (Language-Aware) -->
 <link rel="canonical" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="de-DE" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="de-AT" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="de-CH" href={fullCanonicalURL} />
-<link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
-<link rel="alternate" hreflang="x-default" href={siteUrl} />
+{isHubPage ? (
+  <>
+    <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="de-AT" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="de-CH" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+    <link rel="alternate" hreflang="tr" href={`${siteUrl}/tr/iptv-satin-al/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+  </>
+) : lang === 'en' ? (
+  <link rel="alternate" hreflang="en" href={fullCanonicalURL} />
+) : lang === 'tr' ? (
+  <link rel="alternate" hreflang="tr" href={fullCanonicalURL} />
+) : (
+  <>
+    <link rel="alternate" hreflang="de-DE" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="de-AT" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="de-CH" href={fullCanonicalURL} />
+  </>
+)}
 
 <!-- Custom Favicon & Device Icons (Zero Astro Defaults) -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -79,7 +99,7 @@ const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
 <meta property="og:description" content={description} />
 <meta property="og:image" content={ogImageUrl} />
 <meta property="og:site_name" content="German IPTV" />
-<meta property="og:locale" content="de_DE" />
+<meta property="og:locale" content={ogLocale} />
 {publishedTime && <meta property="article:published_time" content={publishedTime} />}
 {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
 
