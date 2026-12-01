@@ -13,7 +13,7 @@ export default defineConfig({
   }),
   integrations: [
     sitemap({
-      filter: (page) => !page.includes('/404') && !page.includes('/admin') && !page.includes('/iptv-germany'),
+      filter: (page) => !page.includes('/404') && !page.includes('/admin') && !page.includes('/iptv-germany') && !page.includes('/landing-v2') && !page.includes('/landing-v3'),
       changefreq: 'daily',
       priority: 0.9,
       lastmod: new Date()

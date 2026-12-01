@@ -6,116 +6,101 @@ import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
 import ExitPopup from '../../components/ExitPopup.astro';
 import {
   Tv, Zap, ShieldCheck, CheckCircle2, MessageCircle,
-  Download, Settings, Play, ArrowRight, Globe
+  Clock, ArrowRight, Sparkles, Download, Settings
 } from 'lucide-astro';
 import { currentYear } from '../../utils/date';
 
-const title = `IPTV for Amazon Fire TV & Fire Stick (${currentYear} Setup Guide) — German IPTV`;
-const description = `How to install IPTV for Amazon Fire TV Stick in under 5 minutes (${currentYear}). Step-by-step guide for Downloader, TiviMate & IPTV Smarters Pro in 4K 60FPS. Free 24h trial!`;
+const title = `IPTV for Amazon Fire TV (${currentYear}) — 5-Min Setup Guide & 4K German IPTV`;
+const description = `How to install IPTV for Amazon Fire TV & Fire TV Stick in under 5 minutes. Step-by-step guide for Downloader, TiviMate & IPTV Smarters Pro with a free 24h Germany IPTV trial.`;
 const canonical = "https://germaniptv.cloud/en/iptv-for-amazon-fire-tv/";
 
 const keywords = [
   "iptv for amazon fire tv",
-  "iptv on amazon fire tv stick",
-  "amazon fire tv iptv",
   "iptv fire tv stick",
-  "best iptv for fire tv germany",
+  "amazon fire tv iptv",
+  "best iptv for firestick germany",
+  "iptv germany fire tv",
+  "german iptv firestick",
   "tivimate fire tv stick",
-  "iptv smarters pro firestick",
-  "german iptv fire tv",
   `iptv for amazon fire tv ${currentYear}`
 ];
 
-const whatsappEnUrl = "https://wa.me/213550592200?text=Hello%21%20I%20want%20a%20free%2024h%20IPTV%20trial%20for%20my%20Amazon%20Fire%20TV%20Stick.";
+const whatsappEnUrl = "https://wa.me/213550592200?text=Hello%21%20I%20want%20to%20test%20IPTV%20for%20Amazon%20Fire%20TV%20with%20the%20free%2024h%20trial.";
 
 const howToSchema = {
   "@context": "https://schema.org",
   "@type": "HowTo",
   "name": `How to Set Up IPTV for Amazon Fire TV (${currentYear})`,
-  "description": "Install TiviMate or IPTV Smarters Pro on your Amazon Fire TV Stick in 4 simple steps.",
+  "description": description,
   "totalTime": "PT5M",
   "step": [
     {
       "@type": "HowToStep",
-      "name": "Enable Apps from Unknown Sources",
-      "text": "Go to Settings > My Fire TV > About, click 7 times to unlock Developer Options, then enable Install Unknown Apps for Downloader."
+      "position": 1,
+      "name": "Enable Developer Options on Fire TV",
+      "text": "Go to Settings > My Fire TV > About, click your Fire TV Stick name 7 times, then enable Apps from Unknown Sources for Downloader."
     },
     {
       "@type": "HowToStep",
-      "name": "Install the Downloader App",
-      "text": "Search for 'Downloader' by AFTVnews in the Amazon Appstore and install it."
+      "position": 2,
+      "name": "Install Downloader & IPTV Player",
+      "text": "Install the free Downloader app from the Amazon Appstore and enter code 278077 for TiviMate or 812739 for IPTV Smarters Pro."
     },
     {
       "@type": "HowToStep",
-      "name": "Download TiviMate or IPTV Smarters Pro",
-      "text": "Open Downloader and enter code 278077 for TiviMate or 812739 for IPTV Smarters Pro."
-    },
-    {
-      "@type": "HowToStep",
-      "name": "Enter Your German IPTV Xtream Codes",
-      "text": "Open the player, select Xtream Codes login, and enter the Server URL, Username, and Password from your 24h free trial."
+      "position": 3,
+      "name": "Enter Xtream Codes & Start Streaming",
+      "text": "Request your free 24h Germany IPTV trial, enter the Xtream Codes URL, username, and password, and stream 24,000+ channels in 4K."
     }
   ]
 };
 
-const faqFireTv = [
+const faqs = [
   {
-    q: "What is the best IPTV app for Amazon Fire TV Stick?",
-    a: "TiviMate IPTV Player is the #1 choice for Fire TV Stick 4K and 4K Max thanks to its cable-like EPG TV guide, fast channel zapping, and multi-view support. IPTV Smarters Pro is the best free all-rounder."
+    q: "Which Amazon Fire TV devices support IPTV?",
+    a: "All modern Fire TV devices work smoothly, including Fire TV Stick HD, Fire TV Stick 4K, Fire TV Stick 4K Max, and Fire TV Cube. For 4K 60FPS sports (Bundesliga & Champions League), we recommend the Fire TV Stick 4K or 4K Max."
   },
   {
-    q: "Do I need a Fire TV Stick 4K for 4K IPTV?",
-    a: "Yes. While standard Fire TV Sticks support 1080p Full HD at 60 FPS, we recommend the Fire TV Stick 4K or 4K Max for HEVC/H.265 4K UHD sports and movies."
+    q: "What is the best IPTV app for Amazon Fire TV?",
+    a: "TiviMate IPTV Player is the #1 choice for live TV zapping and EPG on Fire TV. IPTV Smarters Pro is a great free all-rounder if you also watch a lot of VOD movies and series."
+  },
+  {
+    q: "Do I get German and English channels on Fire TV?",
+    a: "Yes. Our Germany IPTV subscription includes 24,000+ live channels across Germany (ARD, ZDF, RTL, Sky Sport, DAZN), UK, USA, Turkey, and Europe, plus 50,000+ VOD titles."
   },
   {
     q: "Can I test IPTV on my Amazon Fire TV before buying?",
-    a: "Yes! Request our free 24-hour trial via WhatsApp and we will send your Xtream Codes login in under 5 minutes—no credit card required."
-  },
-  {
-    q: "How do I stop buffering on Amazon Fire TV?",
-    a: "Connect your Fire Stick to 5 GHz Wi-Fi (or use an Ethernet adapter), and set the buffer size to 'Large' inside TiviMate playback settings. Combined with our Anti-Freeze 9.8™ servers, streams run smoothly."
+    a: "Yes! We offer a completely free, no-obligation 24-hour trial line with full 4K access so you can test stability on your Fire TV Stick before choosing a plan."
   }
 ];
 ---
 
-<Layout title={title} description={description} canonicalURL={canonical} lang="en" keywords={keywords} image="/images/guides/beste-iptv-app-vergleich.webp" schema={howToSchema}>
+<Layout title={title} description={description} canonicalURL={canonical} lang="en" keywords={keywords} schema={howToSchema}>
   <StickyHeader currentPath="/en/iptv-for-amazon-fire-tv/" />
 
-  <!-- Language & Breadcrumb Strip -->
-  <div class="bg-[#12141D] border-b border-white/5 py-2.5 px-4 text-xs text-gray-400">
-    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <a href="/en/" class="hover:text-white transition-colors">IPTV Germany (EN)</a>
-        <span>/</span>
-        <span class="text-[#DC2626] font-semibold">IPTV for Amazon Fire TV</span>
-      </div>
-      <div>
-        Auf Deutsch? <a href="/guides/fire-tv-stick-iptv-anleitung/" class="text-[#F59E0B] font-semibold hover:underline ml-1">Fire TV Stick Anleitung &rarr;</a>
-      </div>
-    </div>
+  <!-- Language Switcher Strip -->
+  <div class="bg-[#12141D] border-b border-white/5 py-2 px-4 text-center text-xs text-gray-400">
+    Auf Deutsch lesen? <a href="/guides/fire-tv-stick-iptv-anleitung/" class="text-[#DC2626] font-semibold hover:underline ml-1">Fire TV Stick IPTV Anleitung auf Deutsch &rarr;</a>
   </div>
 
-  <!-- Hero Section -->
+  <!-- Hero -->
   <section class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden bg-gradient-to-b from-[#0F111A] via-[#0B0C10] to-[#07080D]">
     <div class="absolute inset-0 pointer-events-none -z-10">
       <div class="absolute top-10 left-1/2 -translate-x-1/2 w-[750px] h-[350px] bg-[#DC2626]/15 rounded-full blur-[140px]"></div>
     </div>
 
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#12141D] border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-6">
-        <Tv class="w-4 h-4 text-[#F59E0B]" />
-        <span>Updated {currentYear} Setup Guide &bull; Fire TV Stick 4K, 4K Max &amp; Cube</span>
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1D2B] border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider mb-6">
+        <Sparkles class="w-4 h-4 text-amber-400" />
+        <span>Updated {currentYear} &bull; Works on Fire TV Stick 4K, 4K Max &amp; Cube</span>
       </div>
 
       <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto mb-6">
-        IPTV for Amazon Fire TV: <br class="hidden sm:inline" />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#F59E0B]">
-          5-Minute 4K Setup Guide
-        </span>
+        IPTV for <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#F59E0B]">Amazon Fire TV</span> — Complete Setup Guide
       </h1>
 
       <p class="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto mb-8 leading-relaxed">
-        Turn your <strong>Amazon Fire TV Stick</strong> into a complete German &amp; international cable replacement. Follow our step-by-step tutorial to install <strong>TiviMate</strong> or <strong>IPTV Smarters Pro</strong> and stream 24,000+ live channels, Bundesliga, Premier League, and VOD in 4K 60FPS.
+        Turn your Amazon Fire TV Stick into a 4K/60FPS streaming powerhouse in under 5 minutes. Follow this step-by-step tutorial to install TiviMate or IPTV Smarters Pro and stream 24,000+ German, UK, US, and live sports channels without buffering.
       </p>
 
       <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-10">
@@ -132,98 +117,79 @@ const faqFireTv = [
           href="/en/"
           class="w-full sm:w-auto px-8 py-4 rounded-xl font-bold text-gray-200 bg-white/5 hover:bg-white/10 border border-white/10 transition-all flex items-center justify-center gap-2 text-base"
         >
-          <span>View Germany IPTV Plans</span>
+          <span>Explore Germany IPTV Plans</span>
           <ArrowRight class="w-4 h-4" />
         </a>
       </div>
 
-      <div class="flex flex-wrap justify-center gap-4 text-xs text-gray-300">
-        <span class="flex items-center gap-1.5 bg-[#12141D] border border-white/10 px-3 py-1.5 rounded-lg">
-          <ShieldCheck class="w-4 h-4 text-emerald-400" /> Anti-Freeze 9.8™ Compatible
-        </span>
-        <span class="flex items-center gap-1.5 bg-[#12141D] border border-white/10 px-3 py-1.5 rounded-lg">
-          <Zap class="w-4 h-4 text-amber-400" /> Xtream Codes &amp; M3U
-        </span>
-        <span class="flex items-center gap-1.5 bg-[#12141D] border border-white/10 px-3 py-1.5 rounded-lg">
-          <Globe class="w-4 h-4 text-blue-400" /> English &amp; German Channels
-        </span>
+      <div class="flex flex-wrap items-center justify-center gap-6 text-xs text-gray-400">
+        <span class="flex items-center gap-1.5"><Clock class="w-4 h-4 text-[#F59E0B]" /> 5-Minute Setup</span>
+        <span class="flex items-center gap-1.5"><ShieldCheck class="w-4 h-4 text-emerald-400" /> Anti-Freeze 9.8™ 60 FPS</span>
+        <span class="flex items-center gap-1.5"><Tv class="w-4 h-4 text-blue-400" /> 24,000+ Live Channels</span>
       </div>
     </div>
   </section>
 
-  <!-- Step-by-Step Setup -->
-  <section class="py-16 bg-[#0B0C10] border-t border-white/[0.06]">
+  <!-- 3-Step Guide -->
+  <section class="py-16 bg-[#0B0C10] border-t border-b border-white/[0.06]">
     <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <h2 class="text-2xl sm:text-4xl font-black text-white mb-3">
-          How to Install IPTV on Amazon Fire TV Stick
-        </h2>
-        <p class="text-gray-400 text-sm sm:text-base">
-          Works on Fire TV Stick Lite, HD, 4K, 4K Max, Fire TV Cube, and Fire TV Edition smart TVs.
-        </p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">How to Install IPTV on Amazon Fire TV</h2>
+        <p class="text-gray-400 text-sm sm:text-base">No PC required — everything is done directly with your Fire TV remote.</p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/30 flex items-center justify-center text-[#DC2626] font-black">1</div>
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <Download class="w-4 h-4 text-[#F59E0B]" /> Install Downloader App
+      <div class="space-y-6">
+        <div class="bg-[#12141D] border border-white/[0.08] rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-8 h-8 rounded-full bg-[#DC2626] text-white font-black flex items-center justify-center text-sm">1</span>
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <Settings class="w-5 h-5 text-[#F59E0B]" /> Enable Developer Options on Fire TV
             </h3>
           </div>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            From your Fire TV Home Screen, go to <strong>Find &rarr; Search</strong>, type <strong>Downloader</strong>, and install the official orange Downloader app by AFTVnews from the Amazon Appstore.
-          </p>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-gray-300 leading-relaxed">
+            <li>From your Fire TV home screen, open <strong>Settings</strong> (gear icon) &rarr; <strong>My Fire TV</strong> &rarr; <strong>About</strong>.</li>
+            <li>Click your device name (e.g. <em>Fire TV Stick 4K</em>) <strong>7 times rapidly</strong> until it says <em>"You are already a developer"</em>.</li>
+            <li>Go back one screen to <strong>Developer Options</strong> &rarr; <strong>Install unknown apps</strong> and turn it <strong>ON</strong> for the <strong>Downloader</strong> app.</li>
+          </ol>
         </div>
 
-        <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/30 flex items-center justify-center text-[#DC2626] font-black">2</div>
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <Settings class="w-4 h-4 text-[#F59E0B]" /> Enable Unknown Apps
+        <div class="bg-[#12141D] border border-white/[0.08] rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-8 h-8 rounded-full bg-[#DC2626] text-white font-black flex items-center justify-center text-sm">2</span>
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <Download class="w-5 h-5 text-blue-400" /> Install TiviMate or IPTV Smarters via Downloader
             </h3>
           </div>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            Go to <strong>Settings &rarr; My Fire TV &rarr; About</strong>, click your device name <strong>7 times</strong> to unlock Developer Options. Then go back to <strong>Developer Options &rarr; Install Unknown Apps</strong> and turn ON <strong>Downloader</strong>.
-          </p>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-gray-300 leading-relaxed">
+            <li>Install the free <strong>Downloader</strong> app from the official Amazon Appstore and open it.</li>
+            <li>Enter code <strong>278077</strong> for <strong>TiviMate IPTV Player</strong> (best for Live TV &amp; EPG) or <strong>812739</strong> for <strong>IPTV Smarters Pro</strong> (great all-rounder).</li>
+            <li>Click <strong>Go</strong>, then select <strong>Install</strong> &rarr; <strong>Open</strong>.</li>
+          </ol>
         </div>
 
-        <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/30 flex items-center justify-center text-[#DC2626] font-black">3</div>
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <Play class="w-4 h-4 text-[#F59E0B]" /> Download Your IPTV Player
+        <div class="bg-[#12141D] border border-white/[0.08] rounded-2xl p-6 sm:p-8">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-8 h-8 rounded-full bg-[#DC2626] text-white font-black flex items-center justify-center text-sm">3</span>
+            <h3 class="text-xl font-bold text-white flex items-center gap-2">
+              <Zap class="w-5 h-5 text-emerald-400" /> Connect Your Germany IPTV Credentials
             </h3>
           </div>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            Open <strong>Downloader</strong> and enter code <strong>278077</strong> for <strong>TiviMate</strong> (best for live TV &amp; EPG) or code <strong>812739</strong> for <strong>IPTV Smarters Pro</strong>. Click Go, then Install.
-          </p>
-        </div>
-
-        <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6">
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-xl bg-[#DC2626]/20 border border-[#DC2626]/30 flex items-center justify-center text-[#DC2626] font-black">4</div>
-            <h3 class="text-lg font-bold text-white flex items-center gap-2">
-              <CheckCircle2 class="w-4 h-4 text-emerald-400" /> Log In &amp; Stream 4K
-            </h3>
-          </div>
-          <p class="text-sm text-gray-300 leading-relaxed">
-            Open the app, select <strong>Add Playlist &rarr; Xtream Codes</strong>, and enter the Server URL, Username, and Password we send you on WhatsApp. All 24,000+ channels load immediately.
-          </p>
+          <ol class="list-decimal list-inside space-y-2 text-sm text-gray-300 leading-relaxed">
+            <li>Request your <a href={whatsappEnUrl} target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline font-semibold">free 24-hour trial via WhatsApp</a> (delivered in under 15 minutes).</li>
+            <li>Choose <strong>Add Playlist &rarr; Xtream Codes</strong> in TiviMate or IPTV Smarters Pro.</li>
+            <li>Enter the Server URL, Username, and Password — all German, UK, US, and sports channels sync immediately in 4K.</li>
+          </ol>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FAQ Section -->
-  <section class="py-16 bg-[#0E1017] border-t border-white/[0.06]">
+  <!-- FAQ -->
+  <section class="py-16 bg-[#0E1017]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-      <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-10">
-        Amazon Fire TV IPTV — FAQ
-      </h2>
-
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-10">IPTV for Amazon Fire TV — FAQ</h2>
       <div class="space-y-4">
-        {faqFireTv.map((item) => (
+        {faqs.map((item) => (
           <details class="group bg-[#12141D] border border-white/[0.08] rounded-xl p-5 open:border-[#DC2626]/40 transition-all">
             <summary class="flex justify-between items-center font-bold text-white text-base cursor-pointer list-none">
               <span>{item.q}</span>
@@ -234,6 +200,32 @@ const faqFireTv = [
             </p>
           </details>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Bottom CTA -->
+  <section class="py-16 bg-gradient-to-r from-[#DC2626]/20 via-[#12141D] to-[#DC2626]/20 border-t border-b border-[#DC2626]/30 text-center">
+    <div class="max-w-3xl mx-auto px-4">
+      <h2 class="text-2xl sm:text-4xl font-black text-white mb-4">Ready to Test IPTV on Your Fire TV?</h2>
+      <p class="text-gray-300 text-sm sm:text-base mb-8">
+        Try 24,000+ channels in 4K/60FPS free for 24 hours. No credit card required, instant WhatsApp setup support.
+      </p>
+      <div class="flex flex-col sm:flex-row justify-center gap-4">
+        <a
+          href={whatsappEnUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-xl transition-all"
+        >
+          <MessageCircle class="w-5 h-5" /> Start Free 24h Trial
+        </a>
+        <a
+          href="/iptv-kaufen/"
+          class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl font-bold text-white bg-[#1A1D2B] hover:bg-[#25293d] border border-white/10 transition-all"
+        >
+          View Pricing Plans <ArrowRight class="w-4 h-4" />
+        </a>
       </div>
     </div>
   </section>

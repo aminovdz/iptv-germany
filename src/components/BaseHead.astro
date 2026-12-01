@@ -25,7 +25,7 @@ const {
   lang = 'de',
 } = Astro.props;
 
-const defaultKeywords = "german iptv, iptv kaufen, bester iptv anbieter, german iptv preise, iptv erfahrungen, iptv senderliste, bundesliga streaming 4k, anti freeze streaming";
+const defaultKeywords = "deutschland iptv, german iptv, iptv deutschland, iptv kaufen, bester iptv anbieter, iptv erfahrungen, iptv senderliste, bundesliga streaming 4k";
 const keywordsString = Array.isArray(keywords) 
   ? keywords.join(', ') 
   : (keywords || defaultKeywords);
@@ -38,8 +38,7 @@ if (!rawCanonical.endsWith('/') && !rawCanonical.split('/').pop()?.includes('.')
 }
 const fullCanonicalURL = rawCanonical;
 const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
-const currentPath = Astro.url.pathname;
-const isHubPage = currentPath === '/' || currentPath === '/en/' || currentPath === '/tr/iptv-satin-al/';
+const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const ogLocale = lang === 'en' ? 'en_US' : lang === 'tr' ? 'tr_TR' : 'de_DE';
 ---
 
@@ -50,26 +49,46 @@ const ogLocale = lang === 'en' ? 'en_US' : lang === 'tr' ? 'tr_TR' : 'de_DE';
 <meta name="theme-color" content="#0B0C10" />
 <meta name="color-scheme" content="dark" />
 
-<!-- SEO Canonical & Hreflang Tags (Language-Aware) -->
+<!-- SEO Canonical & Hreflang Tags (Language-Accurate) -->
 <link rel="canonical" href={fullCanonicalURL} />
-{isHubPage ? (
-  <>
-    <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="de-AT" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="de-CH" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
-    <link rel="alternate" hreflang="tr" href={`${siteUrl}/tr/iptv-satin-al/`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
-  </>
-) : lang === 'en' ? (
-  <link rel="alternate" hreflang="en" href={fullCanonicalURL} />
-) : lang === 'tr' ? (
-  <link rel="alternate" hreflang="tr" href={fullCanonicalURL} />
-) : (
+{!noindex && lang === 'de' && (
   <>
     <link rel="alternate" hreflang="de-DE" href={fullCanonicalURL} />
     <link rel="alternate" hreflang="de-AT" href={fullCanonicalURL} />
     <link rel="alternate" hreflang="de-CH" href={fullCanonicalURL} />
+    {(normalizedPath === '/' || normalizedPath === '') && (
+      <>
+        <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+        <link rel="alternate" hreflang="tr" href={`${siteUrl}/tr/iptv-satin-al/`} />
+      </>
+    )}
+    {normalizedPath === '/guides/fire-tv-stick-iptv-anleitung/' && (
+      <link rel="alternate" hreflang="en" href={`${siteUrl}/en/iptv-for-amazon-fire-tv/`} />
+    )}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+  </>
+)}
+{!noindex && lang === 'en' && (
+  <>
+    <link rel="alternate" hreflang="en" href={fullCanonicalURL} />
+    {normalizedPath === '/en/' && (
+      <>
+        <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/`} />
+        <link rel="alternate" hreflang="tr" href={`${siteUrl}/tr/iptv-satin-al/`} />
+      </>
+    )}
+    {normalizedPath === '/en/iptv-for-amazon-fire-tv/' && (
+      <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/guides/fire-tv-stick-iptv-anleitung/`} />
+    )}
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+  </>
+)}
+{!noindex && lang === 'tr' && (
+  <>
+    <link rel="alternate" hreflang="tr" href={fullCanonicalURL} />
+    <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/`} />
+    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
+    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
   </>
 )}
 

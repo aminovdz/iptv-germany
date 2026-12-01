@@ -15,11 +15,12 @@ interface Props {
   noindex?: boolean;
   lang?: string;
   canonicalURL?: URL | string;
+  includeProductSchema?: boolean;
 }
 
 const {
-  title = `German IPTV ${currentYear} — Testsieger Streaming in 4K/8K, Anti-Freeze 9.8™`,
-  description = "German IPTV kaufen: Kristallklares Streaming in 4K & 8K. Deutsche & internationale Sender, Bundesliga live, ohne Vertragsbindung. Jetzt 24h unverbindlich testen!",
+  title = `Deutschland IPTV ${currentYear} — Testsieger Streaming in 4K/8K, Anti-Freeze 9.8™`,
+  description = "Deutschland IPTV & German IPTV: Kristallklares Streaming in 4K & 8K. Deutsche & internationale Sender, Bundesliga live, ohne Vertragsbindung. Jetzt 24h unverbindlich testen!",
   keywords,
   image = "/images/og-banner.webp",
   type = "website",
@@ -29,9 +30,13 @@ const {
   noindex = false,
   lang = "de",
   canonicalURL,
+  includeProductSchema,
 } = Astro.props;
 
 const currentPath = Astro.url.pathname;
+const normalizedPath = currentPath.endsWith('/') ? currentPath : `${currentPath}/`;
+const commercialProductPaths = ['/', '/iptv-kaufen/', '/preise/', '/bester-iptv-anbieter/', '/en/', '/tr/iptv-satin-al/'];
+const shouldIncludeProductSchema = includeProductSchema ?? commercialProductPaths.includes(normalizedPath);
 const siteUrl = 'https://germaniptv.cloud';
 const fullUrl = new URL(currentPath, siteUrl).toString();
 
@@ -204,10 +209,12 @@ const productRatingSchema = {
       lang={lang}
     />
 
-    <!-- Global Organization, Breadcrumbs & Server-Side Rating Schema (JSON-LD) -->
+    <!-- Global Organization, Breadcrumbs & Commercial Product Schema (JSON-LD) -->
     <script type="application/ld+json" is:inline set:html={JSON.stringify(organizationSchema)} />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(breadcrumbSchema)} />
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(productRatingSchema)} />
+    {shouldIncludeProductSchema && (
+      <script type="application/ld+json" is:inline set:html={JSON.stringify(productRatingSchema)} />
+    )}
 
     <!-- Page Specific Schema Injection -->
     {schema && (

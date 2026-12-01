@@ -12,10 +12,10 @@ const {
   cityName,
   headline = cityName 
     ? `IPTV Kaufen in ${cityName} — Premium Streaming in 4K/8K ohne Pufferung` 
-    : "IPTV Kaufen Deutschland — Testsieger Streaming in 4K & 8K ohne Pufferung",
+    : "Deutschland IPTV — Alle Deutschen & Internationalen Sender in 4K & 8K",
   subheadline = cityName
     ? `Erleben Sie bestes deutsches IPTV in ${cityName} mit sofortiger Freischaltung, Anti-Freeze 9.8™ Technologie, allen Bundesliga-Spielen live und 24/7 deutschem WhatsApp Support.`
-    : "Holen Sie sich jetzt den Zugang zu allen deutschen und internationalen Sendern, packendem Live-Sport, aktuellen Blockbustern und Serien. Ultraschnelle Server mit Anti-Freeze 9.8™ Technologie, ohne Vertragsbindung und in nur 2 Minuten aktiviert."
+    : "Das führende Deutschland IPTV für die DACH-Region: Über 24.000 deutsche und internationale Sender, Bundesliga live, aktuelle Blockbuster und Serien. Ultraschnelle Server mit Anti-Freeze 9.8™ Technologie, monatlich kündbar und in 2 Minuten aktiviert."
 } = Astro.props;
 
 const whatsappTrialUrl = "https://wa.me/213550592200?text=Hallo%21%20Ich%20m%C3%B6chte%20gerne%20den%20kostenlosen%2024-Stunden%20Test%20f%C3%BCr%20German%20IPTV%20starten.";
@@ -48,7 +48,16 @@ const whatsappTrialUrl = "https://wa.me/213550592200?text=Hallo%21%20Ich%20m%C3%
 
         <!-- Single Page H1 Tag -->
         <h1 id="hero-title" class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.12] mb-6">
-          {headline.includes('IPTV Kaufen') ? (
+          {headline.includes('Deutschland IPTV') ? (
+            <>
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#F59E0B]">
+                Deutschland IPTV
+              </span>
+              <span class="text-white">
+                {headline.split('Deutschland IPTV')[1]}
+              </span>
+            </>
+          ) : headline.includes('IPTV Kaufen') ? (
             <>
               <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-gray-100 to-gray-300">
                 {headline.split('IPTV Kaufen')[0]}
@@ -67,7 +76,7 @@ const whatsappTrialUrl = "https://wa.me/213550592200?text=Hallo%21%20Ich%20m%C3%
 
         <!-- Primary Keyword in First 75-100 Words -->
         <p class="text-base sm:text-lg md:text-xl text-gray-300 font-normal leading-relaxed mb-8 max-w-2xl">
-          {subheadline} Wer heute in Deutschland <strong>IPTV kaufen</strong> möchte, verlangt höchste Stabilität ohne Pufferung: Unser Service bietet Ihnen Ultra HD 4K & 8K Streaming bei 60 FPS, vollständigen EPG TV-Guide, lückenlose Bundesliga-Übertragungen und direkte Kompatibilität mit Smart TV, Fire TV Stick, Apple TV, Android und MAG-Boxen.
+          {subheadline} Mit <strong>Deutschland IPTV</strong> (German IPTV) streamst du Ultra HD 4K &amp; 8K bei 60 FPS, inklusive komplettem EPG TV-Guide, allen Bundesliga-Spielen live und direkter Kompatibilität für Smart TV, Amazon Fire TV Stick, Apple TV, Android und MAG-Boxen.
         </p>
 
         <!-- Bullet Highlights -->
