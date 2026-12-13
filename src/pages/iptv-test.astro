@@ -56,23 +56,42 @@ const faqTestItems = [
   }
 ];
 
-const schemaData = {
-  "@context": "https://schema.org",
-  "@type": "Product",
-  "name": `German IPTV 24h Kostenlose Testline (${currentYear})`,
-  "image": "https://germaniptv.cloud/images/pages/iptv-test.webp",
-  "description": "Kostenloser 24-Stunden-Testzugang für German IPTV mit über 24.000 Sendern, Bundesliga, Champions League in 4K/FHD mit Anti-Freeze 9.8™.",
-  "offers": {
-    "@type": "Offer",
-    "price": "0.00",
-    "priceCurrency": "EUR",
-    "availability": "https://schema.org/InStock",
-    "priceValidUntil": `${currentYear}-12-31`
+const schemaData = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": `German IPTV 24h Kostenlose Testline (${currentYear})`,
+    "image": "https://germaniptv.cloud/images/pages/og-home.webp",
+    "description": "Kostenloser 24-Stunden-Testzugang für German IPTV mit über 24.000 Sendern, Bundesliga, Champions League in 4K/FHD mit Anti-Freeze 9.8™.",
+    "brand": {
+      "@type": "Brand",
+      "name": "German IPTV"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "0.00",
+      "priceCurrency": "EUR",
+      "availability": "https://schema.org/InStock",
+      "url": canonical,
+      "priceValidUntil": `${currentYear}-12-31`
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqTestItems.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
   }
-};
+];
 ---
 
-<Layout title={title} description={description} keywords={keywords} canonicalURL={canonical} schema={schemaData}>
+<Layout title={title} description={description} keywords={keywords} canonicalURL={canonical} image="/images/pages/og-home.webp" schema={schemaData} includeProductSchema={false}>
   <StickyHeader currentPath="/iptv-test/" />
 
   <!-- Breadcrumb -->

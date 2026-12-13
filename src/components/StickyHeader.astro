@@ -4,22 +4,103 @@ import { currentYear } from '../utils/date';
 
 interface Props {
   currentPath?: string;
+  lang?: 'de' | 'en' | 'tr';
 }
 
-const { currentPath = Astro.url.pathname } = Astro.props;
+const { currentPath = Astro.url.pathname, lang: propLang } = Astro.props;
 
-const navLinks = [
-  { name: 'Startseite', href: '/' },
-  { name: '24h Testline', href: '/iptv-test/' },
-  { name: 'IPTV Kaufen', href: '/iptv-kaufen/' },
-  { name: 'Live Scores', href: '/livescore/' },
-  { name: 'Preise', href: '/preise/' },
-  { name: 'Türkçe', href: '/tr/iptv-satin-al/' },
-  { name: 'Ratgeber', href: '/guides/' },
-  { name: 'Kontakt', href: '/contact/' }
-];
+const detectedLang: 'de' | 'en' | 'tr' =
+  propLang ??
+  (currentPath.startsWith('/en/') || currentPath === '/en'
+    ? 'en'
+    : currentPath.startsWith('/tr/') || currentPath === '/tr'
+      ? 'tr'
+      : 'de');
 
-const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6chte%20gerne%20meinen%20kostenlosen%2024-Stunden%20Test%20f%C3%BCr%20German%20IPTV%20anfordern.";
+const config = {
+  de: {
+    brandHref: '/',
+    brandAria: 'German IPTV — Zur Startseite',
+    brandTagline: 'Offizieller Provider DACH',
+    promoBadge: `Aktion ${currentYear}`,
+    promoTextPrefix: '12 Monate für nur',
+    promoPrice: '55 €',
+    promoTextSuffix: 'inkl. Premium Player App Lizenz!',
+    promoLinkText: 'Angebot sichern',
+    promoLinkHref: '/iptv-kaufen/',
+    navAria: 'Hauptnavigation',
+    navLinks: [
+      { name: 'Startseite', href: '/' },
+      { name: '24h Testline', href: '/iptv-test/' },
+      { name: 'IPTV Kaufen', href: '/iptv-kaufen/' },
+      { name: 'Premium 4K', href: '/iptv-premium-4k/' },
+      { name: 'Preise', href: '/preise/' },
+      { name: 'Ratgeber', href: '/guides/' },
+      { name: 'English', href: '/en/' },
+      { name: 'Türkçe', href: '/tr/iptv-satin-al/' }
+    ],
+    trialLabel: '24h Gratis Test',
+    mobileTrialLabel: '24h Kostenlos Testen',
+    buyLabel: 'Jetzt Kaufen',
+    mobileBuyLabel: 'IPTV Kaufen (Ab 8 €)',
+    buyHref: '/iptv-kaufen/',
+    whatsappUrl: 'https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6chte%20gerne%20meinen%20kostenlosen%2024-Stunden%20Test%20f%C3%BCr%20German%20IPTV%20anfordern.'
+  },
+  en: {
+    brandHref: '/en/',
+    brandAria: 'German IPTV — Home',
+    brandTagline: 'Official DACH & Europe Provider',
+    promoBadge: `Offer ${currentYear}`,
+    promoTextPrefix: '12 Months for just',
+    promoPrice: '€55',
+    promoTextSuffix: 'with 24,000+ channels & 4K sports!',
+    promoLinkText: 'Claim deal',
+    promoLinkHref: '/en/#pricing',
+    navAria: 'Main navigation',
+    navLinks: [
+      { name: 'Home', href: '/en/' },
+      { name: 'Fire TV Setup', href: '/en/iptv-for-amazon-fire-tv/' },
+      { name: 'Best IPTV Apps', href: '/en/iptv-apps/' },
+      { name: '24h Free Trial', href: '/iptv-test/' },
+      { name: 'Pricing', href: '/en/#pricing' },
+      { name: 'Deutsch', href: '/' },
+      { name: 'Türkçe', href: '/tr/iptv-satin-al/' }
+    ],
+    trialLabel: '24h Free Trial',
+    mobileTrialLabel: 'Start 24h Free Trial',
+    buyLabel: 'Get Started',
+    mobileBuyLabel: 'View Plans (From €8)',
+    buyHref: '/en/#pricing',
+    whatsappUrl: 'https://wa.me/213550592200?text=Hello%21%20I%20would%20like%20to%20start%20my%20free%2024-hour%20IPTV%20Germany%20trial.'
+  },
+  tr: {
+    brandHref: '/tr/iptv-satin-al/',
+    brandAria: 'German IPTV — Ana Sayfa',
+    brandTagline: 'Almanya & Avrupa 4K IPTV',
+    promoBadge: `Kampanya ${currentYear}`,
+    promoTextPrefix: '12 Aylık Paket Sadece',
+    promoPrice: '55 €',
+    promoTextSuffix: '— Süper Lig, Exxen & Alman Kanalları Dahil!',
+    promoLinkText: 'Fırsatı Yakala',
+    promoLinkHref: '/tr/iptv-satin-al/#fiyatlar',
+    navAria: 'Ana menü',
+    navLinks: [
+      { name: 'IPTV Satın Al', href: '/tr/iptv-satin-al/' },
+      { name: 'Paketler', href: '/tr/iptv-satin-al/#fiyatlar' },
+      { name: 'Kanallar', href: '/tr/iptv-satin-al/#kanallar' },
+      { name: 'Kurulum', href: '/tr/iptv-satin-al/#kurulum' },
+      { name: 'SSS', href: '/tr/iptv-satin-al/#sss' },
+      { name: 'Deutsch', href: '/' },
+      { name: 'English', href: '/en/' }
+    ],
+    trialLabel: '24 Saat Test',
+    mobileTrialLabel: '24 Saat Ücretsiz Dene',
+    buyLabel: 'Hemen Satın Al',
+    mobileBuyLabel: 'Paketleri Gör (15 €)',
+    buyHref: '/tr/iptv-satin-al/#fiyatlar',
+    whatsappUrl: 'https://wa.me/213550592200?text=Merhaba%21%2024%20saatlik%20%C3%BCcretsiz%20IPTV%20test%20yay%C4%B1n%C4%B1%20talep%20ediyorum.'
+  }
+}[detectedLang];
 ---
 
 <header class="sticky top-0 z-50 w-full transition-all duration-300 bg-[#0B0C10]/90 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_4px_30px_rgba(0,0,0,0.5)]">
@@ -27,13 +108,13 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
   <div class="bg-gradient-to-r from-[#DC2626]/20 via-[#F59E0B]/20 to-[#DC2626]/20 border-b border-[#DC2626]/25 text-center py-1.5 px-4 text-xs font-medium text-amber-300">
     <div class="flex items-center justify-center gap-2 max-w-7xl mx-auto flex-wrap sm:flex-nowrap">
       <span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-bold bg-[#DC2626] text-white uppercase tracking-wider">
-        Aktion {currentYear}
+        {config.promoBadge}
       </span>
       <span class="text-gray-200 text-[11px] sm:text-xs">
-        12 Monate für nur <strong class="text-white font-bold">55 €</strong> inkl. Premium Player App Lizenz!
+        {config.promoTextPrefix} <strong class="text-white font-bold">{config.promoPrice}</strong> {config.promoTextSuffix}
       </span>
-      <a href="/#pricing" class="inline-flex items-center gap-1 text-[#F59E0B] hover:text-amber-200 hover:underline font-semibold ml-1 text-xs">
-        Angebot sichern <ArrowRight class="w-3 h-3" />
+      <a href={config.promoLinkHref} class="inline-flex items-center gap-1 text-[#F59E0B] hover:text-amber-200 hover:underline font-semibold ml-1 text-xs">
+        {config.promoLinkText} <ArrowRight class="w-3 h-3" />
       </a>
     </div>
   </div>
@@ -42,7 +123,7 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
     <div class="flex items-center justify-between h-20">
       
       <!-- Brand Logo -->
-      <a href="/" class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#DC2626] rounded-lg p-1" aria-label="German IPTV — Zur Startseite">
+      <a href={config.brandHref} class="flex items-center gap-3 group focus:outline-none focus:ring-2 focus:ring-[#DC2626] rounded-lg p-1" aria-label={config.brandAria}>
         <div class="relative w-10 h-10 rounded-xl bg-gradient-to-br from-[#1A1D2B] to-[#0B0C10] border border-[#DC2626]/40 flex items-center justify-center shadow-[0_0_15px_rgba(220,38,38,0.25)] group-hover:border-[#DC2626] transition-colors">
           <Tv class="w-5 h-5 text-[#DC2626] group-hover:scale-110 transition-transform duration-300" />
           <span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#10B981] ring-2 ring-[#0B0C10] animate-pulse"></span>
@@ -52,17 +133,17 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
             GERMAN <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#DC2626] via-[#EF4444] to-[#F59E0B]">IPTV</span>
           </span>
           <span class="text-[10px] font-semibold uppercase tracking-widest text-gray-400 -mt-1">
-            Offizieller Provider DACH
+            {config.brandTagline}
           </span>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden lg:flex items-center gap-1" aria-label="Hauptnavigation">
-        {navLinks.map((link) => (
+      <nav class="hidden lg:flex items-center gap-1" aria-label={config.navAria}>
+        {config.navLinks.map((link) => (
           <a
             href={link.href}
-            class={`px-3.5 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+            class={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
               currentPath === link.href
                 ? 'text-[#DC2626] bg-[#DC2626]/10 font-semibold'
                 : 'text-gray-300 hover:text-white hover:bg-white/[0.04]'
@@ -76,30 +157,28 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
       <!-- Desktop Actions -->
       <div class="hidden sm:flex items-center gap-3">
         <a
-          href={whatsappUrl}
+          href={config.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/[0.05] hover:bg-white/[0.1] text-gray-200 border border-white/10 transition-all hover:scale-[1.02]"
-          aria-label="24-Stunden Test kostenlos über WhatsApp anfordern"
         >
           <MessageCircle class="w-4 h-4 text-[#10B981]" />
-          <span>24h Gratis Test</span>
+          <span>{config.trialLabel}</span>
         </a>
 
         <a
-          href="/#pricing"
+          href={config.buyHref}
           class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-[#DC2626] to-[#B91C1C] hover:from-[#EF4444] hover:to-[#DC2626] text-white shadow-[0_0_20px_rgba(220,38,38,0.35)] transition-all duration-200 hover:scale-[1.03] active:scale-[0.98]"
-          aria-label="IPTV Paket wählen und sofort freischalten"
         >
           <Sparkles class="w-4 h-4" />
-          <span>Jetzt Kaufen</span>
+          <span>{config.buyLabel}</span>
         </a>
       </div>
 
       <!-- Mobile Hamburger Button -->
       <div class="flex lg:hidden items-center gap-2">
         <a
-          href={whatsappUrl}
+          href={config.whatsappUrl}
           target="_blank"
           rel="noopener noreferrer"
           class="p-2.5 rounded-xl bg-white/[0.05] text-[#10B981] border border-white/10"
@@ -114,7 +193,7 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
           class="p-2.5 rounded-xl bg-white/[0.05] text-gray-300 hover:text-white border border-white/10 focus:outline-none focus:ring-2 focus:ring-[#DC2626]"
           aria-controls="mobile-menu"
           aria-expanded="false"
-          aria-label="Hauptmenü öffnen"
+          aria-label="Menu"
         >
           <Menu id="menu-icon-open" class="w-6 h-6" />
           <X id="menu-icon-close" class="w-6 h-6 hidden" />
@@ -126,7 +205,7 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
 
   <!-- Mobile Menu Dropdown -->
   <div id="mobile-menu" class="hidden lg:hidden border-t border-white/[0.08] bg-[#0E1017]/95 backdrop-blur-2xl px-4 pt-4 pb-6 space-y-2">
-    {navLinks.map((link) => (
+    {config.navLinks.map((link) => (
       <a
         href={link.href}
         class="block px-4 py-3 rounded-xl text-base font-medium text-gray-200 hover:bg-white/[0.06] hover:text-white transition-colors"
@@ -137,21 +216,21 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
 
     <div class="pt-4 border-t border-white/[0.08] flex flex-col gap-3">
       <a
-        href={whatsappUrl}
+        href={config.whatsappUrl}
         target="_blank"
         rel="noopener noreferrer"
         class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider bg-white/[0.06] text-white border border-white/10"
       >
         <MessageCircle class="w-4 h-4 text-[#10B981]" />
-        <span>24h Kostenlos Testen</span>
+        <span>{config.mobileTrialLabel}</span>
       </a>
 
       <a
-        href="/#pricing"
+        href={config.buyHref}
         class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl text-sm font-bold uppercase tracking-wider bg-gradient-to-r from-[#DC2626] to-[#B91C1C] text-white font-bold shadow-[0_0_20px_rgba(220,38,38,0.4)]"
       >
         <Sparkles class="w-4 h-4" />
-        <span>IPTV Kaufen (Ab 8 €)</span>
+        <span>{config.mobileBuyLabel}</span>
       </a>
     </div>
   </div>
@@ -171,7 +250,6 @@ const whatsappUrl = "https://wa.me/213550592200?text=Hallo%2C%20ich%20m%C3%B6cht
     iconClose?.classList.toggle('hidden');
   });
 
-  // Close mobile menu when clicking any link
   mobileMenu?.querySelectorAll('a').forEach((link) => {
     link.addEventListener('click', () => {
       mobileMenu?.classList.add('hidden');

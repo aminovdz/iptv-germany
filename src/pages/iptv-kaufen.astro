@@ -11,7 +11,6 @@ import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import ExitPopup from '../components/ExitPopup.astro';
-import GroupsPopup from '../components/GroupsPopup.astro';
 import LiveScores from '../components/LiveScores.astro';
 import { ShoppingCart, ShieldCheck, Zap, CreditCard, Lock, CheckCircle2, MessageCircle, Clock, Tv, ListFilter } from 'lucide-astro';
 import { currentYear } from '../utils/date';
@@ -117,6 +116,7 @@ const faqSchema = {
   canonicalURL={canonical} 
   image="/images/pages/iptv-kaufen.webp"
   schema={[productSchema, faqSchema]}
+  includeProductSchema={false}
 >
   <StickyHeader />
 
@@ -402,5 +402,4 @@ const faqSchema = {
 
   <FloatingWhatsApp />
   <ExitPopup />
-  <GroupsPopup />
 </Layout>

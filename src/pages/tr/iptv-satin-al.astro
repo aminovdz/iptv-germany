@@ -5,111 +5,159 @@ import Footer from '../../components/Footer.astro';
 import FloatingWhatsApp from '../../components/FloatingWhatsApp.astro';
 import ExitPopup from '../../components/ExitPopup.astro';
 import { 
-  Tv, Zap, ShieldCheck, CheckCircle2, MessageCircle, Clock, 
-  HelpCircle, ArrowRight, Sparkles, Send, Smartphone, Trophy, Star
+  Tv, Zap, ShieldCheck, CheckCircle2, MessageCircle, 
+  Trophy, Smartphone, Monitor, CreditCard, Globe
 } from 'lucide-astro';
 import { currentYear } from '../../utils/date';
 
-const title = `IPTV Satın Al Almanya ${currentYear} — Donmasız 4K/8K Türk & Alman Kanalları`;
-const description = `Almanya'da IPTV satın al: Süper Lig maçları, Bein Sports, Exxen, Alman Sky/DAZN ve 24.000+ canlı kanal. Donmasız Anti-Freeze 9.8™ altyapısı ve 24 saat ücretsiz test!`;
+const title = `IPTV Satın Al (${currentYear}) — Donmasız 4K Türk & Alman Kanalları | 24 Saat Test`;
+const description = `Almanya ve Avrupa için donmasız IPTV satın al: Süper Lig, Bein Sports, Exxen, S Sport, Alman Sky & DAZN ve 24.000+ canlı kanal 4K kalitede. PayPal güvenli ödeme & 24 saat ücretsiz test!`;
 const canonical = "https://germaniptv.cloud/tr/iptv-satin-al/";
 
 const keywords = [
   "iptv satın al",
-  "almanya iptv satin al",
-  "türk iptv almanya",
   "iptv satin al",
+  "almanya iptv satın al",
+  "avrupa iptv satın al",
+  "donmasız iptv satın al",
+  "türk iptv almanya",
   "iptv süper lig almanya",
   `iptv satın al ${currentYear}`,
-  "donmasız iptv satın al",
-  "iptv test türkçe",
-  "almanya türk kanalları iptv"
+  "4k iptv satın al",
+  "iptv 24 saat ücretsiz test"
 ];
 
-const whatsappTrUrl = "https://wa.me/213550592200?text=Merhaba!%20IPTV%2024%20saatlik%20ücretsiz%20test%20yayınını%20denemek%20istiyorum.";
+const whatsappTrUrl = "https://wa.me/213550592200?text=Merhaba%21%2024%20saatlik%20%C3%BCcretsiz%20IPTV%20test%20yay%C4%B1n%C4%B1n%C4%B1%20denemek%20istiyorum.";
 
 const packages = [
   {
-    name: "1 Ay Deneme",
-    duration: "1 Aylık Paket",
+    name: "1 Aylık Paket",
     price: "15 €",
     period: "Aylık",
-    desc: "Hizmeti denemek ve kalitemizi görmek için ideal başlangıç paketi.",
+    desc: "Kalitemizi risksiz denemek isteyenler için taahhütsüz başlangıç paketi.",
     features: [
-      "24.000+ Türk & Dünya Kanalı",
-      "Süper Lig, Şampiyonlar Ligi, DAZN",
-      "4K, FHD & HD Yayın Seçenekleri",
+      "24.000+ Türk, Alman & Dünya Kanalı",
+      "Süper Lig, Şampiyonlar Ligi, Bundesliga",
+      "4K / UHD & Full HD 60 FPS Yayın",
       "Anti-Freeze 9.8™ Donmasız Sunucu",
-      "7/24 WhatsApp Desteği"
+      "7/24 Türkçe WhatsApp Desteği"
     ],
     popular: false
   },
   {
-    name: "12 Ay Süper Avantaj",
-    duration: "1 Yıllık Paket",
+    name: "12 Aylık Süper Paket",
     price: "55 €",
-    period: "Yıllık (Sadece 4.58 €/ay)",
-    desc: "En çok tercih edilen paket! 1 yıl boyunca kesintisiz canlı maç ve dizi keyfi.",
+    period: "Yıllık (Sadece 4,58 €/ay)",
+    desc: "En çok tercih edilen paket! 1 yıl boyunca tüm maçlar, filmler ve diziler dahil.",
     features: [
-      "Tüm Türk & Alman Kanalları",
-      "Süper Lig, Bundesliga, Premier League",
-      "Exxen, Bein, S Sport, Tivibu",
-      "50.000+ Güncel Film & Dizi (VOD)",
-      "Smart TV & Fire TV Kurulum Desteği",
-      "Ücretsiz Premium Player Desteği"
+      "Tüm Türk Kanalları (Bein, Exxen, S Sport, Tivibu)",
+      "Tüm Alman Kanalları (Sky Sport, DAZN, ARD, ZDF)",
+      "50.000+ Güncel Film & Dizi Arşivi (VOD)",
+      "Smart TV, Fire TV Stick, Android & iOS Uyumlu",
+      "PayPal Alıcı Koruması & Anında Aktivasyon",
+      "Ücretsiz Kurulum Desteği"
     ],
     popular: true
   },
   {
-    name: "24 Ay VIP",
-    duration: "2 Yıllık Paket",
+    name: "24 Aylık VIP Paket",
     price: "85 €",
-    period: "2 Yıl (En Düşük Fiyat)",
-    desc: "Fiyat artışlarından etkilenmeden 2 tam yıl sınırsız eğlence.",
+    period: "2 Yıl (En Ekonomik)",
+    desc: "Fiyat artışlarından etkilenmeden 2 tam yıl kesintisiz 4K yayın keyfi.",
     features: [
-      "Tüm Kanallar & VIP Sunucu",
-      "Öncelikli 7/24 VIP Destek",
-      "Yüksek Hızlı CDN Altyapısı",
-      "Tüm Cihazlarla %100 Uyum",
-      "Anında Otomatik Aktivasyon"
+      "Tüm Türk & Avrupa 4K VIP Kanalları",
+      "Öncelikli Yüksek Hızlı Avrupa CDN Sunucusu",
+      "7/24 VIP Türkçe Teknik Destek",
+      "Tüm Cihazlarda M3U & Xtream Codes",
+      "Anında Otomatik Teslimat"
     ],
     popular: false
+  }
+];
+
+const channelGroups = [
+  {
+    title: "Türk Spor & Süper Lig",
+    items: ["beIN SPORTS 1–5 (4K / FHD)", "Exxen Spor (Şampiyonlar Ligi)", "S Sport 1 & 2, S Sport Plus", "Tivibu Spor 1–4, TRT Spor", "A Spor, FB TV, GS TV, BJK TV"]
+  },
+  {
+    title: "Türk Ulusal, Dizi & Sinema",
+    items: ["TRT 1, ATV, Show TV, Star TV, Kanal D, NOW", "TV8, Kanal 7, Beyaz TV, Habertürk, CNN Türk", "beIN Movies & Sinema TV Kanalları", "50.000+ Türkçe Dublaj & Altyazılı Film/Dizi", "Çocuk & Belgesel (NatGeo, Discovery, TRT Çocuk)"]
+  },
+  {
+    title: "Alman & Avrupa Kanalları",
+    items: ["Sky Sport Bundesliga 1–10 & Sky Sport F1", "DAZN 1 & 2 HD/4K (Bundesliga & UCL)", "ARD, ZDF, RTL, ProSieben, Sat.1, VOX", "ORF 1/2 (Avusturya) & SRF 1/2 (İsviçre)", "İngiltere Sky Sports, TNT & ABD Kanalları"]
   }
 ];
 
 const faqTr = [
   {
-    q: "Yayınlarda donma veya takılma yaşanır mı?",
-    a: "Hayır. Özel Anti-Freeze 9.8™ teknolojimiz ve Avrupa merkezli yüksek hızlı CDN sunucularımız sayesinde Süper Lig derbileri ve yoğun maç günlerinde bile yayınlarınız takılmadan, 60 FPS akıcı hızda çalışır."
+    q: "IPTV satın alırken nelere dikkat etmeliyim?",
+    a: "Almanya ve Avrupa’dan izlerken sunucu lokasyonu kritik önem taşır. Avrupa (Frankfurt DE-CIX) merkezli CDN sunucularına sahip, 24 saat ücretsiz test imkanı sunan ve PayPal gibi güvenli ödeme yöntemlerini kabul eden bir sağlayıcı seçmeniz donma sorununu tamamen ortadan kaldırır."
   },
   {
-    q: "Hangi cihazlarda izleyebilirim?",
-    a: "Samsung ve LG Smart TV (Smart One IPTV, IBO Player, Net IPTV), Amazon Fire TV Stick, Android TV, Apple TV, iPhone, Android telefonlar, tabletler ve bilgisayarlarda sorunsuz çalışır."
+    q: "Süper Lig derbilerinde donma veya takılma yaşanır mı?",
+    a: "Hayır. Anti-Freeze 9.8™ teknolojimiz ve yedekli 4K/FHD 60 FPS akışlarımız sayesinde Fenerbahçe, Galatasaray, Beşiktaş ve Trabzonspor derbileri ile Şampiyonlar Ligi maçlarında yoğun saatlerde dahi kesintisiz yayın alırsınız."
   },
   {
-    q: "Satın almadan önce test edebilir miyim?",
-    a: "Evet! WhatsApp hattımız üzerinden bize mesaj atarak 24 saatlik tamamen ücretsiz ve taahhütsüz test yayınımızı anında talep edebilirsiniz."
+    q: "IPTV satın aldıktan sonra ne kadar sürede aktif olur?",
+    a: "Ödemeniz onaylandıktan sonra ortalama 3 ila 5 dakika içinde M3U linkiniz ve Xtream Codes (Sunucu URL, Kullanıcı Adı, Şifre) bilgileriniz WhatsApp veya e-posta üzerinden iletilir."
   },
   {
-    q: "Ödemeyi nasıl yapabilirim?",
-    a: "Güvenli PayPal, Kredi Kartı ve Kripto para yöntemleriyle kolayca ödeme yapabilirsiniz. Siparişiniz onaylandıktan hemen sonra kurulum bilgileriniz WhatsApp veya e-posta ile iletilir."
+    q: "Hangi televizyon ve cihazlarda izleyebilirim?",
+    a: "Samsung Smart TV (Tizen), LG Smart TV (webOS), Android TV, Amazon Fire TV Stick 4K, Apple TV, iPhone, iPad, Android telefon/tablet, Windows PC ve Mac cihazlarda Smart One IPTV, IBO Player, TiviMate veya IPTV Smarters Pro ile sorunsuz çalışır."
+  },
+  {
+    q: "IPTV satın almadan önce ücretsiz test edebilir miyim?",
+    a: "Evet! WhatsApp destek hattımızdan 24 saatlik tamamen ücretsiz ve taahhütsüz test yayını talep ederek kendi internet bağlantınızda ve cihazınızda kaliteyi önceden görebilirsiniz."
+  },
+  {
+    q: "Hangi ödeme yöntemleri geçerli?",
+    a: "PayPal (Alıcı Koruması dahil), Visa/Mastercard kredi kartı, SEPA banka transferi ve kripto para (BTC/USDT) ile güvenle ödeme yapabilirsiniz."
+  }
+];
+
+const trSchemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": `Almanya & Avrupa 4K IPTV Paketi (${currentYear})`,
+    "image": "https://germaniptv.cloud/images/pages/og-home.webp",
+    "description": description,
+    "brand": { "@type": "Brand", "name": "German IPTV" },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "ratingCount": "1840",
+      "bestRating": "5.0"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "EUR",
+      "lowPrice": "15.00",
+      "highPrice": "85.00",
+      "offerCount": "3",
+      "availability": "https://schema.org/InStock",
+      "url": canonical
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqTr.map((item) => ({
+      "@type": "Question",
+      "name": item.q,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": item.a
+      }
+    }))
   }
 ];
 ---
 
-<Layout title={title} description={description} keywords={keywords} canonicalURL={canonical} lang="tr">
-  <StickyHeader currentPath="/tr/iptv-satin-al/" />
-
-  <!-- Turkish Top Bar Notification -->
-  <div class="bg-gradient-to-r from-red-600/20 via-amber-500/20 to-red-600/20 border-b border-red-500/20 py-2 px-4 text-center text-xs text-gray-200">
-    <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 flex-wrap">
-      <span class="bg-red-600 text-white font-bold px-1.5 py-0.5 rounded text-[10px] uppercase">Almanya & DACH</span>
-      <span>Almanya ve Avrupa'daki gurbetçilerimiz için özel optimize edilmiş Türk & Alman yayınları!</span>
-      <a href={whatsappTrUrl} target="_blank" rel="noopener noreferrer" class="text-amber-300 font-bold hover:underline ml-1">
-        24 Saat Ücretsiz Dene &rarr;
-      </a>
-    </div>
-  </div>
+<Layout title={title} description={description} keywords={keywords} canonicalURL={canonical} lang="tr" image="/images/pages/og-home.webp" schema={trSchemas} includeProductSchema={false}>
+  <StickyHeader currentPath="/tr/iptv-satin-al/" lang="tr" />
 
   <!-- Hero Section -->
   <section class="relative pt-12 pb-16 md:pt-20 md:pb-24 overflow-hidden bg-gradient-to-b from-[#0F111A] via-[#0B0C10] to-[#07080D]">
@@ -120,19 +168,16 @@ const faqTr = [
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#1A1D2B] border border-red-500/30 text-amber-300 text-xs font-semibold mb-6">
         <Trophy class="w-4 h-4 text-amber-400" />
-        <span>Süper Lig &bull; Şampiyonlar Ligi &bull; Bundesliga &bull; Exxen &bull; 4K Canlı</span>
+        <span>Süper Lig &bull; Exxen &bull; Bundesliga &bull; 24.000+ Canlı Kanal 4K</span>
       </div>
 
       <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight leading-tight max-w-4xl mx-auto mb-6">
-        Almanya'da Kesintisiz <br class="hidden sm:inline" />
-        <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-400">
-          IPTV Satın Al & 24 Saat Ücretsiz Dene
-        </span>
+        IPTV Satın Al — <span class="text-transparent bg-clip-text bg-gradient-to-r from-red-500 via-rose-400 to-amber-400">Donmasız 4K Türk &amp; Alman Kanalları</span>
       </h1>
 
-      <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-8 leading-relaxed">
-        Donma ve takılma derdine son! Almanya'da yaşayan gurbetçilerimiz için özel Avrupa sunucuları: 
-        <strong>Tüm Türk kanalları, Süper Lig maçları, Alman Sky & DAZN</strong> tek bir pakette.
+      <p class="text-base sm:text-lg text-gray-300 max-w-3xl mx-auto mb-8 leading-relaxed">
+        Almanya ve Avrupa’da kesintisiz yayın arayanlar için özel yüksek hızlı sunucular: 
+        <strong>beIN Sports Süper Lig maçları, Exxen, S Sport, tüm Türk ulusal kanalları ile Alman Sky Sport &amp; DAZN</strong> tek pakette. Üstelik satın almadan önce 24 saat ücretsiz test!
       </p>
 
       <div class="flex flex-col sm:flex-row justify-center items-center gap-4 mb-12">
@@ -143,7 +188,7 @@ const faqTr = [
           class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-4 rounded-xl text-base font-bold text-white bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-900/40 hover:scale-105 transition-all"
         >
           <MessageCircle class="w-5 h-5" />
-          <span>24 Saatlik Ücretsiz Test İste</span>
+          <span>24 Saat Ücretsiz Test İste</span>
         </a>
         <a 
           href="#fiyatlar"
@@ -161,15 +206,15 @@ const faqTr = [
         </div>
         <div class="bg-[#12141D] border border-white/5 p-3 rounded-lg flex items-center justify-center gap-2">
           <Zap class="w-4 h-4 text-amber-400" />
-          <span>Anında Aktivasyon</span>
+          <span>3 Dakikada Aktivasyon</span>
         </div>
         <div class="bg-[#12141D] border border-white/5 p-3 rounded-lg flex items-center justify-center gap-2">
           <Tv class="w-4 h-4 text-blue-400" />
           <span>4K / FHD 60 FPS</span>
         </div>
         <div class="bg-[#12141D] border border-white/5 p-3 rounded-lg flex items-center justify-center gap-2">
-          <MessageCircle class="w-4 h-4 text-purple-400" />
-          <span>Türkçe Destek Ekibi</span>
+          <CreditCard class="w-4 h-4 text-purple-400" />
+          <span>PayPal Güvenli Ödeme</span>
         </div>
       </div>
     </div>
@@ -179,19 +224,19 @@ const faqTr = [
   <section id="fiyatlar" class="py-16 bg-[#0B0C10] border-t border-b border-white/[0.06]">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-3xl mx-auto mb-12">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">En Popüler IPTV Paketlerimiz</h2>
-        <p class="text-gray-400 text-sm">Taahhüt yok, gizli ücret yok. İhtiyacınıza uygun paketi seçin.</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">En Çok Tercih Edilen IPTV Paketleri ({currentYear})</h2>
+        <p class="text-gray-400 text-sm">Taahhüt yok, otomatik yenileme yok. Anında kurulum ve 7/24 Türkçe destek.</p>
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
         {packages.map((pkg) => (
           <div class={`rounded-2xl p-6 sm:p-8 flex flex-col justify-between transition-all relative ${
             pkg.popular 
-              ? 'bg-[#151824] border-2 border-red-500 shadow-[0_0_35px_rgba(239,68,68,0.25)] scale-105 z-10' 
+              ? 'bg-[#151824] border-2 border-red-500 shadow-[0_0_35px_rgba(239,68,68,0.25)] md:scale-105 z-10' 
               : 'bg-[#12141D] border border-white/10 hover:border-white/20'
           }`}>
             {pkg.popular && (
-              <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-red-600 to-amber-500 text-white font-black text-xs px-4 py-1 rounded-full uppercase tracking-wider shadow">
+              <span class="absolute -top-3.5 left-1/2 -translate-x-1/2 bg-gradient-to-r from-red-600 to-amber-500 text-white font-black text-xs px-4 py-1 rounded-full uppercase tracking-wider shadow whitespace-nowrap">
                 En Çok Tercih Edilen
               </span>
             )}
@@ -215,7 +260,7 @@ const faqTr = [
             </div>
 
             <a 
-              href={`https://wa.me/213550592200?text=Merhaba!%20${encodeURIComponent(pkg.name)}%20paketini%20satın%20almak%20istiyorum.`}
+              href={`https://wa.me/213550592200?text=Merhaba%21%20${encodeURIComponent(pkg.name)}%20sat%C4%B1n%20almak%20istiyorum.`}
               target="_blank"
               rel="noopener noreferrer"
               class={`w-full py-3.5 rounded-xl font-bold text-center text-sm transition-all ${
@@ -224,7 +269,7 @@ const faqTr = [
                   : 'bg-[#1E2235] hover:bg-[#282d45] text-white border border-white/10'
               }`}
             >
-              Hemen Satın Al
+              WhatsApp ile Satın Al
             </a>
           </div>
         ))}
@@ -232,12 +277,77 @@ const faqTr = [
     </div>
   </section>
 
+  <!-- Channel Groups -->
+  <section id="kanallar" class="py-16 bg-[#0E1017] border-b border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Pakete Dahil Türk &amp; Alman Kanalları</h2>
+        <p class="text-gray-400 text-sm">Hem Türkiye’deki favori maç ve dizileriniz hem de Almanya’nın tüm spor kanalları tek listede.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {channelGroups.map((group) => (
+          <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6">
+            <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
+              <Globe class="w-5 h-5 text-red-500" />
+              <span>{group.title}</span>
+            </h3>
+            <ul class="space-y-2.5 text-sm text-gray-300">
+              {group.items.map((ch) => (
+                <li class="flex items-start gap-2">
+                  <CheckCircle2 class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+                  <span>{ch}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Easy 3-Step Setup -->
+  <section id="kurulum" class="py-16 bg-[#0B0C10] border-b border-white/[0.06]">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">IPTV Satın Al ve 3 Adımda Kuruluma Başla</h2>
+        <p class="text-gray-400 text-sm">Teknik bilgi gerekmez — Smart TV, Fire TV Stick ve telefonda 3 dakikada hazır.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6 text-center">
+          <div class="w-11 h-11 mx-auto mb-4 rounded-full bg-red-600 text-white font-black flex items-center justify-center">1</div>
+          <h3 class="text-base font-bold text-white mb-2 flex items-center justify-center gap-2">
+            <MessageCircle class="w-4 h-4 text-emerald-400" /> Test veya Paket Seçin
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-400">WhatsApp’tan cihazınızı yazın (Samsung TV, LG TV, Fire TV Stick, iPhone veya Android).</p>
+        </div>
+
+        <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6 text-center">
+          <div class="w-11 h-11 mx-auto mb-4 rounded-full bg-red-600 text-white font-black flex items-center justify-center">2</div>
+          <h3 class="text-base font-bold text-white mb-2 flex items-center justify-center gap-2">
+            <Smartphone class="w-4 h-4 text-amber-400" /> Uygulamayı Yükleyin
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-400">Smart One IPTV, IBO Player, TiviMate veya IPTV Smarters Pro uygulamasını açın; kurulumda ücretsiz yardım ediyoruz.</p>
+        </div>
+
+        <div class="bg-[#12141D] border border-white/10 rounded-2xl p-6 text-center">
+          <div class="w-11 h-11 mx-auto mb-4 rounded-full bg-red-600 text-white font-black flex items-center justify-center">3</div>
+          <h3 class="text-base font-bold text-white mb-2 flex items-center justify-center gap-2">
+            <Monitor class="w-4 h-4 text-blue-400" /> 4K İzlemeye Başlayın
+          </h3>
+          <p class="text-xs sm:text-sm text-gray-400">Gönderdiğimiz M3U veya Xtream bilgilerini girin ve 24.000+ canlı kanal ile 50.000+ film/diziye anında ulaşın.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Turkish FAQ -->
-  <section class="py-16 bg-[#0E1017]">
+  <section id="sss" class="py-16 bg-[#0E1017]">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center mb-12">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">Sıkça Sorulan Sorular</h2>
-        <p class="text-gray-400 text-sm">Almanya IPTV aboneliği hakkında merak edilenler</p>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-white mb-3">IPTV Satın Al Hakkında Sıkça Sorulan Sorular</h2>
+        <p class="text-gray-400 text-sm">Almanya ve Avrupa’dan IPTV aboneliği hakkında merak edilen her şey</p>
       </div>
 
       <div class="space-y-4">
@@ -256,7 +366,7 @@ const faqTr = [
     </div>
   </section>
 
-  <Footer />
+  <Footer lang="tr" />
   <FloatingWhatsApp />
   <ExitPopup />
 </Layout>

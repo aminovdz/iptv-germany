@@ -38,8 +38,35 @@ if (!rawCanonical.endsWith('/') && !rawCanonical.split('/').pop()?.includes('.')
 }
 const fullCanonicalURL = rawCanonical;
 const ogImageUrl = new URL(image, Astro.site || siteUrl).toString();
-const normalizedPath = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const ogLocale = lang === 'en' ? 'en_US' : lang === 'tr' ? 'tr_TR' : 'de_DE';
+const hreflangClusters: Array<Array<{ lang: string; href: string }>> = [
+  [
+    { lang: 'de-DE', href: `${siteUrl}/` },
+    { lang: 'de-AT', href: `${siteUrl}/` },
+    { lang: 'de-CH', href: `${siteUrl}/` },
+    { lang: 'en', href: `${siteUrl}/en/` },
+    { lang: 'tr', href: `${siteUrl}/tr/iptv-satin-al/` },
+    { lang: 'x-default', href: `${siteUrl}/` },
+  ],
+  [
+    { lang: 'de-DE', href: `${siteUrl}/guides/fire-tv-stick-iptv-anleitung/` },
+    { lang: 'de-AT', href: `${siteUrl}/guides/fire-tv-stick-iptv-anleitung/` },
+    { lang: 'de-CH', href: `${siteUrl}/guides/fire-tv-stick-iptv-anleitung/` },
+    { lang: 'en', href: `${siteUrl}/en/iptv-for-amazon-fire-tv/` },
+    { lang: 'x-default', href: `${siteUrl}/guides/fire-tv-stick-iptv-anleitung/` },
+  ],
+  [
+    { lang: 'de-DE', href: `${siteUrl}/guides/beste-iptv-app/` },
+    { lang: 'de-AT', href: `${siteUrl}/guides/beste-iptv-app/` },
+    { lang: 'de-CH', href: `${siteUrl}/guides/beste-iptv-app/` },
+    { lang: 'en', href: `${siteUrl}/en/iptv-apps/` },
+    { lang: 'x-default', href: `${siteUrl}/guides/beste-iptv-app/` },
+  ],
+];
+
+const activeHreflangCluster = hreflangClusters.find((cluster) =>
+  cluster.some((entry) => entry.href === fullCanonicalURL)
+);
 ---
 
 <!-- Global Metadata -->
@@ -49,48 +76,19 @@ const ogLocale = lang === 'en' ? 'en_US' : lang === 'tr' ? 'tr_TR' : 'de_DE';
 <meta name="theme-color" content="#0B0C10" />
 <meta name="color-scheme" content="dark" />
 
-<!-- SEO Canonical & Hreflang Tags (Language-Accurate) -->
+<!-- SEO Canonical & Reciprocal Hreflang Tags -->
 <link rel="canonical" href={fullCanonicalURL} />
-{!noindex && lang === 'de' && (
+{!noindex && activeHreflangCluster ? (
+  activeHreflangCluster.map((entry) => (
+    <link rel="alternate" hreflang={entry.lang} href={entry.href} />
+  ))
+) : !noindex && lang === 'de' ? (
   <>
     <link rel="alternate" hreflang="de-DE" href={fullCanonicalURL} />
     <link rel="alternate" hreflang="de-AT" href={fullCanonicalURL} />
     <link rel="alternate" hreflang="de-CH" href={fullCanonicalURL} />
-    {(normalizedPath === '/' || normalizedPath === '') && (
-      <>
-        <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
-        <link rel="alternate" hreflang="tr" href={`${siteUrl}/tr/iptv-satin-al/`} />
-      </>
-    )}
-    {normalizedPath === '/guides/fire-tv-stick-iptv-anleitung/' && (
-      <link rel="alternate" hreflang="en" href={`${siteUrl}/en/iptv-for-amazon-fire-tv/`} />
-    )}
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
   </>
-)}
-{!noindex && lang === 'en' && (
-  <>
-    <link rel="alternate" hreflang="en" href={fullCanonicalURL} />
-    {normalizedPath === '/en/' && (
-      <>
-        <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/`} />
-        <link rel="alternate" hreflang="tr" href={`${siteUrl}/tr/iptv-satin-al/`} />
-      </>
-    )}
-    {normalizedPath === '/en/iptv-for-amazon-fire-tv/' && (
-      <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/guides/fire-tv-stick-iptv-anleitung/`} />
-    )}
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
-  </>
-)}
-{!noindex && lang === 'tr' && (
-  <>
-    <link rel="alternate" hreflang="tr" href={fullCanonicalURL} />
-    <link rel="alternate" hreflang="de-DE" href={`${siteUrl}/`} />
-    <link rel="alternate" hreflang="en" href={`${siteUrl}/en/`} />
-    <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
-  </>
-)}
+) : null}
 
 <!-- Custom Favicon & Device Icons (Zero Astro Defaults) -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

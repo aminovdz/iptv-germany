@@ -30,9 +30,73 @@ const keywords = [
 ];
 
 const whatsappEnUrl = "https://wa.me/213550592200?text=Hello%21%20I%20am%20interested%20in%20the%20free%2024-hour%20trial%20for%20German%20IPTV.";
+
+const enSchemas = [
+  {
+    "@context": "https://schema.org",
+    "@type": "Product",
+    "name": `IPTV Germany 4K Subscription (${currentYear})`,
+    "image": "https://germaniptv.cloud/images/pages/iptv-germany-hub.webp",
+    "description": description,
+    "brand": { "@type": "Brand", "name": "German IPTV" },
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "ratingCount": "1840",
+      "bestRating": "5.0"
+    },
+    "offers": {
+      "@type": "AggregateOffer",
+      "priceCurrency": "EUR",
+      "lowPrice": "8.00",
+      "highPrice": "55.00",
+      "offerCount": "4",
+      "availability": "https://schema.org/InStock",
+      "url": canonical
+    }
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Can I watch Premier League & Champions League in English?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes, our subscription includes Sky Sports UK, TNT Sports, and US channels broadcasting with original English audio, alongside German Sky Sport and DAZN feeds."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How fast do I receive my credentials?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Your login details (M3U playlist link and Xtream Codes API username/password) are sent directly via WhatsApp or email within 3 minutes after payment confirmation."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do I need a VPN to use German IPTV in Germany?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No VPN is required because our streaming connections are secured with 256-bit SSL encryption. However, our servers are 100% VPN-compatible if you prefer extra privacy."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I test before paying?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Absolutely! Contact our English support team on WhatsApp anytime to receive an instant, free 24-hour test account with zero obligations."
+        }
+      }
+    ]
+  }
+];
 ---
 
-<Layout title={title} description={description} canonicalURL={canonical} lang="en" keywords={keywords} image="/images/pages/iptv-germany-hub.webp">
+<Layout title={title} description={description} canonicalURL={canonical} lang="en" keywords={keywords} image="/images/pages/iptv-germany-hub.webp" schema={enSchemas} includeProductSchema={false}>
   <StickyHeader />
 
   <!-- Language Switcher Strip -->
@@ -245,7 +309,7 @@ const whatsappEnUrl = "https://wa.me/213550592200?text=Hello%21%20I%20am%20inter
   </section>
 
   <!-- Pricing Cards (English) -->
-  <section class="py-16 bg-[#0E1017] border-t border-white/5">
+  <section id="pricing" class="py-16 bg-[#0E1017] border-t border-white/5">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
       <span class="text-xs font-semibold text-[#DC2626] uppercase tracking-wider">Simple & Transparent</span>
       <h2 class="text-3xl sm:text-5xl font-black text-white mt-2 mb-4">
@@ -394,6 +458,18 @@ const whatsappEnUrl = "https://wa.me/213550592200?text=Hello%21%20I%20am%20inter
             Absolutely! Contact our English support team on WhatsApp anytime to receive an instant, free 24-hour test account with zero obligations.
           </p>
         </div>
+      </div>
+      <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <a href="/en/iptv-for-amazon-fire-tv/" class="group bg-[#12141D] border border-white/10 hover:border-[#DC2626]/50 rounded-2xl p-6 transition-all">
+          <div class="text-xs font-bold uppercase tracking-wider text-[#F59E0B] mb-2">Device Guide</div>
+          <h3 class="text-lg font-bold text-white group-hover:text-[#F59E0B] mb-2">IPTV for Amazon Fire TV (5-Minute Setup) &rarr;</h3>
+          <p class="text-sm text-gray-400">Step-by-step instructions to install Downloader, TiviMate, or IPTV Smarters Pro on Fire TV Stick 4K and 4K Max.</p>
+        </a>
+        <a href="/en/iptv-apps/" class="group bg-[#12141D] border border-white/10 hover:border-[#DC2626]/50 rounded-2xl p-6 transition-all">
+          <div class="text-xs font-bold uppercase tracking-wider text-blue-400 mb-2">Apps Comparison</div>
+          <h3 class="text-lg font-bold text-white group-hover:text-blue-300 mb-2">Best IPTV Applications in {currentYear} &rarr;</h3>
+          <p class="text-sm text-gray-400">Compare TiviMate, IPTV Smarters Pro, Smart One IPTV, Net IPTV, and IBO Player for Samsung, LG, Fire Stick, and Apple TV.</p>
+        </a>
       </div>
     </div>
   </section>

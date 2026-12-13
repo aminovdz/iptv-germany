@@ -8,7 +8,6 @@ import PricingCard from '../components/PricingCard.astro';
 import ReferralBanner from '../components/ReferralBanner.astro';
 import ProcessSteps from '../components/ProcessSteps.astro';
 import SupportedDevices from '../components/SupportedDevices.astro';
-import CitiesList from '../components/CitiesList.astro';
 import UserReviewsSection from '../components/UserReviewsSection.astro';
 import FAQSection from '../components/FAQSection.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -16,8 +15,6 @@ import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import ExitPopup from '../components/ExitPopup.astro';
-import GroupsPopup from '../components/GroupsPopup.astro';
-import SocialPopup from '../components/SocialPopup.astro';
 import { ShieldCheck, Lock, Award, CheckCircle2, Sparkles } from 'lucide-astro';
 import { currentYear } from '../utils/date';
 
@@ -47,26 +44,50 @@ const webSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "name": "German IPTV",
+  "alternateName": "Deutschland IPTV",
   "url": "https://germaniptv.cloud/",
-  "potentialAction": {
-    "@type": "SearchAction",
-    "target": "https://germaniptv.cloud/search?q={search_term_string}",
-    "query-input": "required name=search_term_string"
-  }
+  "inLanguage": "de-DE"
 };
 ---
 
-<Layout title={title} description={description} keywords={keywords} canonicalURL={canonical} image="/images/pages/og-home.webp">
-  <script type="application/ld+json" set:html={JSON.stringify(webSiteSchema)} />
-
+<Layout title={title} description={description} keywords={keywords} canonicalURL={canonical} image="/images/pages/og-home.webp" schema={webSiteSchema}>
   <!-- Navigation -->
   <StickyHeader />
 
   <!-- Hero Section -->
   <Hero 
-    headline="German IPTV — Alle deutschen Sender und internationale Kanäle in HD, 4K und 8K"
-    subheadline="Premium German IPTV für Deutschland, Österreich und die Schweiz. Erlebe alle Bundesliga-Spiele, Live-Sport, Blockbuster und Serien mit Anti-Freeze 9.8™ Technologie ohne Vertragsbindung."
+    headline="Deutschland IPTV — Alle deutschen & internationalen Sender in 4K & 8K"
+    subheadline="Premium Deutschland IPTV für die DACH-Region: Über 24.000 Sender, alle Bundesliga-Spiele, Champions League, Filme und Serien mit Anti-Freeze 9.8™ ohne Vertragsbindung."
   />
+
+  <!-- Quick-Answer SEO Hub Strip (AI Overview & Internal Linking) -->
+  <section class="py-10 bg-[#0E1017] border-y border-white/[0.06]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-[#12141D] border border-white/10">
+          <h2 class="text-base font-bold text-white mb-2">Was bietet Deutschland IPTV?</h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3">
+            Zugriff auf alle deutschen Free-TV- und Sport-Kanäle (ARD, ZDF, RTL, Sky Sport, DAZN) in <a href="/iptv-premium-4k/" class="text-[#F59E0B] hover:underline font-semibold">Premium 4K 60 FPS</a> sowie über 50.000 Filme und Serien auf Abruf.
+          </p>
+          <a href="/sender/" class="text-xs font-bold text-[#DC2626] hover:underline">Zur kompletten Senderliste &rarr;</a>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#12141D] border border-white/10">
+          <h2 class="text-base font-bold text-white mb-2">Vor dem Kauf 24h testen</h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3">
+            Prüfe Bildqualität, Umschaltzeiten und Stabilität unverbindlich auf deinem eigenen Gerät — ohne Kreditkarte und ohne automatische Verlängerung.
+          </p>
+          <a href="/iptv-test/" class="text-xs font-bold text-emerald-400 hover:underline">Kostenlose 24h Testline anfordern &rarr;</a>
+        </div>
+        <div class="p-6 rounded-2xl bg-[#12141D] border border-white/10">
+          <h2 class="text-base font-bold text-white mb-2">Läuft auf Fire TV &amp; Smart TV</h2>
+          <p class="text-xs sm:text-sm text-gray-300 leading-relaxed mb-3">
+            Sofort startklar via M3U-Link oder Xtream Codes auf Samsung, LG, Apple TV, Android und <a href="/guides/fire-tv-stick-iptv-anleitung/" class="text-[#F59E0B] hover:underline font-semibold">Amazon Fire TV Stick</a>.
+          </p>
+          <a href="/iptv-kaufen/" class="text-xs font-bold text-[#DC2626] hover:underline">Pakete ab 8 € ansehen &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </section>
 
   <!-- Football & Bundesliga Live Ticker Hook -->
   <LiveScores />
@@ -245,9 +266,6 @@ const webSiteSchema = {
     </div>
   </section>
 
-  <!-- German Cities Local SEO Grid -->
-  <CitiesList />
-
   <!-- Verified Customer Reviews & Trust Signals -->
   <UserReviewsSection />
 
@@ -263,9 +281,7 @@ const webSiteSchema = {
   <!-- Footer -->
   <Footer />
 
-  <!-- Conversion & Floating Popups -->
+  <!-- Conversion & Floating CTA -->
   <FloatingWhatsApp />
   <ExitPopup />
-  <GroupsPopup />
-  <SocialPopup />
 </Layout>

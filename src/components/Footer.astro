@@ -1,62 +1,150 @@
 ---
-import { Tv, Mail, MessageCircle, Send, MapPin, ShieldCheck, ArrowUpRight, CheckCircle2, Lock } from 'lucide-astro';
+import { Tv, Mail, MessageCircle, Send, ShieldCheck, CheckCircle2, Lock } from 'lucide-astro';
+
+interface Props {
+  lang?: 'de' | 'en' | 'tr';
+}
+
+const currentPath = Astro.url.pathname;
+const detectedLang: 'de' | 'en' | 'tr' =
+  Astro.props.lang ??
+  (currentPath.startsWith('/en/') || currentPath === '/en'
+    ? 'en'
+    : currentPath.startsWith('/tr/') || currentPath === '/tr'
+      ? 'tr'
+      : 'de');
 
 const currentYear = new Date().getFullYear();
 
-const cities = [
-  { name: 'Berlin', slug: 'berlin' },
-  { name: 'München', slug: 'muenchen' },
-  { name: 'Hamburg', slug: 'hamburg' },
-  { name: 'Köln', slug: 'koeln' },
-  { name: 'Frankfurt am Main', slug: 'frankfurt' },
-  { name: 'Stuttgart', slug: 'stuttgart' },
-  { name: 'Düsseldorf', slug: 'duesseldorf' },
-  { name: 'Leipzig', slug: 'leipzig' },
-  { name: 'Dortmund', slug: 'dortmund' },
-  { name: 'Essen', slug: 'essen' },
-  { name: 'Bremen', slug: 'bremen' },
-  { name: 'Dresden', slug: 'dresden' },
-  { name: 'Hannover', slug: 'hannover' },
-  { name: 'Nürnberg', slug: 'nuernberg' },
-  { name: 'Duisburg', slug: 'duisburg' }
-];
-
-const quickLinks = [
-  { name: 'Startseite', href: '/' },
-  { name: '24h IPTV Testline', href: '/iptv-test/' },
-  { name: 'IPTV Kaufen', href: '/iptv-kaufen/' },
-  { name: 'Bester IPTV Anbieter', href: '/bester-iptv-anbieter/' },
-  { name: 'Live Match Center', href: '/livescore/' },
-  { name: 'Preise & Tarife', href: '/preise/' },
-  { name: 'Türkçe (IPTV Satın Al)', href: '/tr/iptv-satin-al/' },
-  { name: 'English Version', href: '/en/' },
-  { name: 'Kontakt & Support', href: '/contact/' }
-];
-
-const guidesLinks = [
-  { name: 'Fire TV Stick IPTV Anleitung', href: '/guides/fire-tv-stick-iptv-anleitung/' },
-  { name: 'Smart One & Net IPTV Player Test', href: '/guides/smart-one-iptv-net-iptv-player-vergleich/' },
-  { name: 'Beste IPTV App für Smart TV', href: '/guides/beste-iptv-app/' },
-  { name: `Ist IPTV in Deutschland Legal? (${currentYear})`, href: '/guides/ist-iptv-legal-deutschland/' },
-  { name: 'IPTV mit PayPal Bezahlen', href: '/guides/iptv-mit-paypal-bezahlen/' },
-  { name: 'Alle Streaming-Guides & Blog', href: '/guides/' }
-];
-
-const comparisons = [
-  { name: 'German IPTV vs Pay-TV', href: '/compare/iptv-deutschland-vs-pay-tv/' },
-  { name: 'German IPTV vs Einzel-Abos', href: '/compare/iptv-deutschland-vs-einzel-abos/' },
-  { name: 'German IPTV vs Kabelfernsehen', href: '/compare/iptv-deutschland-vs-kabel-fernsehen/' },
-  { name: 'German IPTV vs Basis-OTT Web-TV', href: '/compare/iptv-deutschland-vs-basis-ott/' }
-];
-
-const legalLinks = [
-  { name: 'Datenschutzerklärung (DSGVO)', href: '/privacy/' },
-  { name: 'Allgemeine Geschäftsbedingungen (AGB)', href: '/terms/' },
-  { name: 'Widerrufs- & Erstattungsrichtlinie (24h)', href: '/refund/' },
-  { name: 'DMCA & Urheberrechts-Hinweis', href: '/dmca/' },
-  { name: 'Haftungsausschluss (Disclaimer)', href: '/disclaimer/' },
-  { name: 'Impressum (§ 5 TMG)', href: '/impressum/' }
-];
+const copy = {
+  de: {
+    communityTitle: 'Treten Sie unserer offiziellen DACH-Community bei',
+    communityDesc: 'Erhalten Sie tägliche Spielpläne, Kanal-Updates, Serverstatus in Echtzeit und exklusive Aktionen auf WhatsApp und Telegram.',
+    whatsappBtn: 'WhatsApp Kanal',
+    telegramBtn: 'Telegram Kanal',
+    brandHref: '/',
+    brandDesc: 'Ihr führender Premium-Streaming-Provider für die DACH-Region (Deutschland, Österreich, Schweiz). Ausfallsicherer Empfang in 4K & 8K bei 60 FPS, Anti-Freeze 9.8™ CDN und 24/7 WhatsApp-Support.',
+    sealGdpr: 'DSGVO Konform',
+    sealGuarantee: '24h Garantie',
+    col1Title: 'Navigation & Tarife',
+    col1Links: [
+      { name: 'Deutschland IPTV Startseite', href: '/' },
+      { name: '24h IPTV Testline', href: '/iptv-test/' },
+      { name: 'IPTV Kaufen', href: '/iptv-kaufen/' },
+      { name: 'IPTV Premium 4K', href: '/iptv-premium-4k/' },
+      { name: 'Bester IPTV Anbieter', href: '/bester-iptv-anbieter/' },
+      { name: 'Preise & Tarife', href: '/preise/' },
+      { name: 'Senderliste & Sport', href: '/sender/' },
+      { name: 'English (IPTV Germany)', href: '/en/' },
+      { name: 'Türkçe (IPTV Satın Al)', href: '/tr/iptv-satin-al/' }
+    ],
+    col2Title: 'Ratgeber & Vergleiche',
+    col2Links: [
+      { name: 'Fire TV Stick IPTV Anleitung', href: '/guides/fire-tv-stick-iptv-anleitung/' },
+      { name: 'IPTV Bundesliga ohne Sky & DAZN', href: '/guides/bundesliga-ohne-sky-dazn/' },
+      { name: 'Smart One & Net IPTV Player Test', href: '/guides/smart-one-iptv-net-iptv-player-vergleich/' },
+      { name: 'Beste IPTV App für Smart TV', href: '/guides/beste-iptv-app/' },
+      { name: `Ist IPTV in Deutschland Legal? (${currentYear})`, href: '/guides/ist-iptv-legal-deutschland/' },
+      { name: 'IPTV mit PayPal Bezahlen', href: '/guides/iptv-mit-paypal-bezahlen/' },
+      { name: 'Alle Streaming-Guides', href: '/guides/' }
+    ],
+    col3Title: 'Rechtliches & Schutz',
+    col3Links: [
+      { name: 'Datenschutzerklärung (DSGVO)', href: '/privacy/' },
+      { name: 'Allgemeine Geschäftsbedingungen', href: '/terms/' },
+      { name: 'Erstattungsrichtlinie (24h)', href: '/refund/' },
+      { name: 'DMCA & Urheberrecht', href: '/dmca/' },
+      { name: 'Haftungsausschluss', href: '/disclaimer/' },
+      { name: 'Impressum (§ 5 TMG)', href: '/impressum/' },
+      { name: 'Kontakt & Support', href: '/contact/' }
+    ],
+    guaranteeBoxTitle: '24-Stunden Testzeitraum:',
+    guaranteeBoxText: 'Teste unseren Dienst 24 Stunden lang völlig unverbindlich auf deinem Gerät — ohne Kreditkarte.',
+    paymentTitle: 'Zahlungsarten:',
+    payments: ['PayPal Käuferschutz', 'Klarna / Sofort', 'SEPA', 'Visa / Mastercard', 'Krypto (BTC/USDT)'],
+    rights: 'Alle Rechte vorbehalten.'
+  },
+  en: {
+    communityTitle: 'Join Our Official Germany IPTV Community',
+    communityDesc: 'Get daily match schedules, channel updates, live server status, and exclusive promotions on WhatsApp and Telegram.',
+    whatsappBtn: 'WhatsApp Channel',
+    telegramBtn: 'Telegram Channel',
+    brandHref: '/en/',
+    brandDesc: 'Reliable 4K & 8K IPTV Germany service for expats, international residents, and viewers worldwide. 24,000+ live channels, Bundesliga, Premier League, Anti-Freeze 9.8™ CDN, and 24/7 English & German WhatsApp support.',
+    sealGdpr: 'GDPR Compliant',
+    sealGuarantee: '24h Trial',
+    col1Title: 'English Hub & Plans',
+    col1Links: [
+      { name: 'IPTV Germany Home', href: '/en/' },
+      { name: 'IPTV for Amazon Fire TV', href: '/en/iptv-for-amazon-fire-tv/' },
+      { name: 'Best IPTV Apps (2026)', href: '/en/iptv-apps/' },
+      { name: 'Free 24-Hour Trial', href: '/iptv-test/' },
+      { name: 'Plans & Pricing', href: '/en/#pricing' },
+      { name: 'Deutsch (Deutschland IPTV)', href: '/' },
+      { name: 'Türkçe (IPTV Satın Al)', href: '/tr/iptv-satin-al/' }
+    ],
+    col2Title: 'Popular Setup Guides',
+    col2Links: [
+      { name: 'Amazon Fire TV Stick Setup Guide', href: '/en/iptv-for-amazon-fire-tv/' },
+      { name: 'Best IPTV Applications Compared', href: '/en/iptv-apps/' },
+      { name: '4K & 60FPS Premium Streams', href: '/iptv-premium-4k/' },
+      { name: 'Channel List & Live Sports', href: '/sender/' },
+      { name: 'Live Football Match Center', href: '/livescore/' }
+    ],
+    col3Title: 'Support & Policies',
+    col3Links: [
+      { name: 'Contact & 24/7 Support', href: '/contact/' },
+      { name: '24h Refund Policy', href: '/refund/' },
+      { name: 'Privacy Policy (GDPR)', href: '/privacy/' },
+      { name: 'Terms of Service', href: '/terms/' },
+      { name: 'DMCA Notice', href: '/dmca/' }
+    ],
+    guaranteeBoxTitle: 'Risk-Free 24-Hour Trial:',
+    guaranteeBoxText: 'Test all 24,000+ German, UK, US & sports channels on your Fire TV or Smart TV before ordering.',
+    paymentTitle: 'Payment Methods:',
+    payments: ['PayPal Buyer Protection', 'Visa / Mastercard', 'SEPA', 'Crypto (BTC/USDT)'],
+    rights: 'All rights reserved.'
+  },
+  tr: {
+    communityTitle: 'Resmi Almanya & Avrupa IPTV Topluluğumuza Katılın',
+    communityDesc: 'Günlük Süper Lig ve Avrupa maç programları, kanal güncellemeleri ve özel indirimler için WhatsApp ve Telegram kanallarımızı takip edin.',
+    whatsappBtn: 'WhatsApp Kanalı',
+    telegramBtn: 'Telegram Kanalı',
+    brandHref: '/tr/iptv-satin-al/',
+    brandDesc: 'Almanya ve Avrupa’daki gurbetçiler için özel 4K/8K donmasız IPTV hizmeti. Tüm Türk kanalları, Süper Lig, Bein Sports, Exxen, Alman Sky & DAZN ve 7/24 Türkçe WhatsApp desteği.',
+    sealGdpr: 'DSGVO Güvenli',
+    sealGuarantee: '24 Saat Test',
+    col1Title: 'Hızlı Erişim',
+    col1Links: [
+      { name: 'IPTV Satın Al (Almanya)', href: '/tr/iptv-satin-al/' },
+      { name: 'IPTV Paketleri ve Fiyatlar', href: '/tr/iptv-satin-al/#fiyatlar' },
+      { name: 'Türk & Alman Kanalları', href: '/tr/iptv-satin-al/#kanallar' },
+      { name: 'Smart TV & Fire TV Kurulumu', href: '/tr/iptv-satin-al/#kurulum' },
+      { name: 'Sıkça Sorulan Sorular', href: '/tr/iptv-satin-al/#sss' },
+      { name: 'Deutsch (Deutschland IPTV)', href: '/' },
+      { name: 'English (IPTV Germany)', href: '/en/' }
+    ],
+    col2Title: 'Popüler Sayfalar',
+    col2Links: [
+      { name: '24 Saat Ücretsiz Test Yayını', href: '/iptv-test/' },
+      { name: 'IPTV Premium 4K Yayınlar', href: '/iptv-premium-4k/' },
+      { name: 'Amazon Fire TV Kurulum Rehberi', href: '/en/iptv-for-amazon-fire-tv/' },
+      { name: 'En İyi IPTV Uygulamaları', href: '/en/iptv-apps/' }
+    ],
+    col3Title: 'Destek & Politikalar',
+    col3Links: [
+      { name: '7/24 İletişim & Destek', href: '/contact/' },
+      { name: '24 Saat İade Politikası', href: '/refund/' },
+      { name: 'Gizlilik Politikası', href: '/privacy/' },
+      { name: 'Kullanım Şartları', href: '/terms/' }
+    ],
+    guaranteeBoxTitle: '24 Saat Ücretsiz Test:',
+    guaranteeBoxText: 'Satın almadan önce kendi televizyonunuzda veya telefonunuzda 24 saat boyunca ücretsiz ve taahhütsüz test edin.',
+    paymentTitle: 'Ödeme Yöntemleri:',
+    payments: ['PayPal', 'Visa / Mastercard', 'SEPA / Havale', 'Kripto (BTC/USDT)'],
+    rights: 'Tüm hakları saklıdır.'
+  }
+}[detectedLang];
 ---
 
 <footer class="bg-[#07080D] border-t border-white/[0.08] text-gray-400 text-sm relative" aria-labelledby="footer-heading">
@@ -68,10 +156,10 @@ const legalLinks = [
       <div class="flex flex-col md:flex-row items-center justify-between gap-6 bg-[#0E1018] rounded-2xl p-6 sm:p-8 border border-white/[0.06]">
         <div>
           <h3 class="text-xl font-bold text-white mb-2">
-            Treten Sie unserer offiziellen DACH-Community bei
+            {copy.communityTitle}
           </h3>
           <p class="text-gray-400 text-xs sm:text-sm max-w-xl">
-            Erhalten Sie tägliche Spielpläne, Kanal-Updates, Serverstatus in Echtzeit und exklusive Gutscheincodes auf WhatsApp und Telegram.
+            {copy.communityDesc}
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-3 w-full md:w-auto">
@@ -80,20 +168,18 @@ const legalLinks = [
             target="_blank"
             rel="noopener noreferrer"
             class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#10B981]/15 hover:bg-[#10B981]/25 text-[#10B981] border border-[#10B981]/30 text-xs font-bold uppercase tracking-wider transition-colors"
-            aria-label="Offiziellem WhatsApp Kanal beitreten"
           >
             <MessageCircle class="w-4 h-4" />
-            <span>WhatsApp Kanal</span>
+            <span>{copy.whatsappBtn}</span>
           </a>
           <a
             href="https://t.me/castvera_com"
             target="_blank"
             rel="noopener noreferrer"
             class="flex-1 md:flex-none inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-[#2563EB]/15 hover:bg-[#2563EB]/25 text-sky-400 border border-[#2563EB]/30 text-xs font-bold uppercase tracking-wider transition-colors"
-            aria-label="Offiziellem Telegram Kanal beitreten"
           >
             <Send class="w-4 h-4" />
-            <span>Telegram Kanal</span>
+            <span>{copy.telegramBtn}</span>
           </a>
         </div>
       </div>
@@ -106,7 +192,7 @@ const legalLinks = [
       
       <!-- Col 1: Brand Info & Support Contacts -->
       <div class="lg:col-span-2 space-y-4">
-        <a href="/" class="flex items-center gap-3 group" aria-label="German IPTV">
+        <a href={copy.brandHref} class="flex items-center gap-3 group" aria-label="German IPTV">
           <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#1A1D2B] to-[#0B0C10] border border-[#DC2626]/50 flex items-center justify-center">
             <Tv class="w-5 h-5 text-[#DC2626]" />
           </div>
@@ -116,22 +202,18 @@ const legalLinks = [
         </a>
 
         <p class="text-xs sm:text-sm text-gray-400 leading-relaxed max-w-sm">
-          Ihr führender Premium-Streaming-Provider für die DACH-Region (Deutschland, Österreich, Schweiz). Ausfallsicherer Empfang in 4K & 8K bei 60 FPS, Anti-Freeze 9.8™ CDN und 24/7 persönlicher WhatsApp-Support.
+          {copy.brandDesc}
         </p>
 
         <!-- Direct Contact Box -->
         <div class="pt-2 space-y-2 text-xs">
           <div class="flex items-center gap-2">
-            <Mail class="w-4 h-4 text-[#F59E0B]" />
-            <span>Support: <a href="mailto:support@castvera.com" class="text-gray-200 hover:text-white underline">support@castvera.com</a></span>
-          </div>
-          <div class="flex items-center gap-2">
             <Mail class="w-4 h-4 text-[#DC2626]" />
-            <span>Offizieller Kontakt: <a href="mailto:contact@germaniptv.cloud" class="text-gray-200 hover:text-white underline">contact@germaniptv.cloud</a></span>
+            <span>E-Mail: <a href="mailto:contact@germaniptv.cloud" class="text-gray-200 hover:text-white underline">contact@germaniptv.cloud</a></span>
           </div>
           <div class="flex items-center gap-2">
             <MessageCircle class="w-4 h-4 text-[#10B981]" />
-            <span>WhatsApp Hotline: <a href="https://wa.me/213550592200" target="_blank" rel="noopener noreferrer" class="text-[#10B981] hover:underline font-semibold">+213 550 59 22 00</a></span>
+            <span>WhatsApp: <a href="https://wa.me/213550592200" target="_blank" rel="noopener noreferrer" class="text-[#10B981] hover:underline font-semibold">+213 550 59 22 00</a></span>
           </div>
         </div>
 
@@ -143,22 +225,22 @@ const legalLinks = [
           </span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.05] border border-white/10 text-[11px] text-gray-300">
             <ShieldCheck class="w-3 h-3 text-[#10B981]" />
-            DSGVO Konform
+            {copy.sealGdpr}
           </span>
           <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-white/[0.05] border border-white/10 text-[11px] text-gray-300">
             <CheckCircle2 class="w-3 h-3 text-[#F59E0B]" />
-            24h Garantie
+            {copy.sealGuarantee}
           </span>
         </div>
       </div>
 
-      <!-- Col 2: Quick Links & Landing Pages -->
+      <!-- Col 2 -->
       <div class="space-y-4">
         <h4 class="text-xs font-bold text-white uppercase tracking-wider">
-          Navigation & Tarife
+          {copy.col1Title}
         </h4>
         <ul class="space-y-2 text-xs sm:text-sm">
-          {quickLinks.map((item) => (
+          {copy.col1Links.map((item) => (
             <li>
               <a href={item.href} class="hover:text-white transition-colors flex items-center gap-1.5">
                 <span class="text-[#DC2626]">›</span>
@@ -169,13 +251,13 @@ const legalLinks = [
         </ul>
       </div>
 
-      <!-- Col 3: Ratgeber & Vergleiche -->
+      <!-- Col 3 -->
       <div class="space-y-4">
         <h4 class="text-xs font-bold text-white uppercase tracking-wider">
-          Ratgeber & Vergleiche
+          {copy.col2Title}
         </h4>
         <ul class="space-y-2 text-xs sm:text-sm">
-          {guidesLinks.map((item) => (
+          {copy.col2Links.map((item) => (
             <li>
               <a href={item.href} class="hover:text-white transition-colors flex items-center gap-1.5">
                 <span class="text-[#F59E0B]">›</span>
@@ -184,29 +266,15 @@ const legalLinks = [
             </li>
           ))}
         </ul>
-
-        <h4 class="text-xs font-bold text-white uppercase tracking-wider pt-4">
-          Dienst-Vergleiche
-        </h4>
-        <ul class="space-y-2 text-xs sm:text-sm">
-          {comparisons.map((item) => (
-            <li>
-              <a href={item.href} class="hover:text-white transition-colors flex items-center gap-1.5">
-                <span class="text-[#2563EB]">›</span>
-                {item.name}
-              </a>
-            </li>
-          ))}
-        </ul>
       </div>
 
-      <!-- Col 4: Rechtliches & Verbraucherschutz -->
+      <!-- Col 4 -->
       <div class="space-y-4">
         <h4 class="text-xs font-bold text-white uppercase tracking-wider">
-          Rechtliches & Schutz
+          {copy.col3Title}
         </h4>
         <ul class="space-y-2 text-xs sm:text-sm">
-          {legalLinks.map((item) => (
+          {copy.col3Links.map((item) => (
             <li>
               <a href={item.href} class="hover:text-white transition-colors flex items-center gap-1.5">
                 <span class="text-gray-500">›</span>
@@ -217,41 +285,11 @@ const legalLinks = [
         </ul>
 
         <div class="p-3 rounded-xl bg-white/[0.03] border border-white/[0.06] text-[11px] text-gray-400 mt-4">
-          <strong class="text-white block mb-1">24-Stunden Testzeitraum:</strong>
-          Testen Sie unseren Dienst 24 Stunden lang völlig risikofrei. Bei technischen Problemen erhalten Sie eine unkomplizierte Rückerstattung.
+          <strong class="text-white block mb-1">{copy.guaranteeBoxTitle}</strong>
+          {copy.guaranteeBoxText}
         </div>
       </div>
 
-    </div>
-  </div>
-
-  <!-- Germany Coverage & Cities Location Map Bar -->
-  <div class="border-t border-white/[0.06] py-10 bg-[#090A10]">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-6">
-        <div class="flex items-center gap-2">
-          <MapPin class="w-4 h-4 text-[#DC2626]" />
-          <h4 class="text-xs font-bold text-white uppercase tracking-wider">
-            Regionale Verfügbarkeit in Deutschland (Alle 16 Bundesländer & DACH)
-          </h4>
-        </div>
-        <span class="text-[11px] text-gray-400">
-          Optimierte lokale Edge-CDN Anbindungen für Latenzen unter 10ms
-        </span>
-      </div>
-
-      <!-- Cities Tags Grid -->
-      <div class="flex flex-wrap gap-2">
-        {cities.map((city) => (
-          <a
-            href={`/locations/${city.slug}/`}
-            class="px-3 py-1.5 rounded-lg bg-white/[0.04] hover:bg-[#DC2626]/20 text-gray-300 hover:text-white border border-white/[0.06] hover:border-[#DC2626]/40 text-xs transition-all flex items-center gap-1.5"
-          >
-            <span>IPTV in {city.name}</span>
-            <ArrowUpRight class="w-3 h-3 opacity-60" />
-          </a>
-        ))}
-      </div>
     </div>
   </div>
 
@@ -259,17 +297,15 @@ const legalLinks = [
   <div class="border-t border-white/[0.06] py-8 text-xs text-gray-500">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
       <p>
-        © {currentYear} German IPTV · Alle Rechte vorbehalten. contact@germaniptv.cloud & support@castvera.com.
+        © {currentYear} German IPTV · {copy.rights} contact@germaniptv.cloud
       </p>
 
       <!-- Supported Payment Badges -->
       <div class="flex flex-wrap items-center gap-3 text-[11px] text-gray-400">
-        <span class="text-white font-semibold">Zahlungsarten:</span>
-        <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-gray-300">PayPal Käuferschutz</span>
-        <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-gray-300">Klarna / Sofort</span>
-        <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-gray-300">SEPA Lastschrift</span>
-        <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-gray-300">Visa / Mastercard</span>
-        <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-gray-300">Krypto (BTC/USDT)</span>
+        <span class="text-white font-semibold">{copy.paymentTitle}</span>
+        {copy.payments.map((method) => (
+          <span class="px-2 py-0.5 rounded bg-white/[0.05] border border-white/10 text-gray-300">{method}</span>
+        ))}
       </div>
     </div>
   </div>
