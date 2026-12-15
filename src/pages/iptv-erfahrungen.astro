@@ -2,34 +2,33 @@
 import Layout from '../layouts/Layout.astro';
 import StickyHeader from '../components/StickyHeader.astro';
 import UserReviewsSection from '../components/UserReviewsSection.astro';
-import PricingCard from '../components/PricingCard.astro';
-import FAQSection from '../components/FAQSection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import ExitPopup from '../components/ExitPopup.astro';
 import { Star, MessageCircle } from 'lucide-astro';
 import { currentYear } from '../utils/date';
 
-const title = `German IPTV Erfahrungen ${currentYear} — 4.9/5 Sterne aus über 1.840 Bewertungen`;
-const description = `Echte German IPTV Erfahrungen aus Deutschland ${currentYear}: Lese verifizierte Bewertungen zu Stabilität, Bundesliga-Streaming & Kundensupport. Note 4.9/5 auf ProvenExpert.`;
+const title = `4K German IPTV Erfahrungen ${currentYear} — 4,9/5 Sterne aus 1.840 Bewertungen`;
+const description = `Echte 4K German IPTV Erfahrungen & Germany IPTV Bewertungen (${currentYear}): Stabilitäts-Test, Bundesliga-Qualität, PayPal-Kauf & Support im Praxischeck. 24h gratis testen!`;
 const canonical = "https://germaniptv.cloud/iptv-erfahrungen/";
 
 const keywords = [
+  "4k german iptv erfahrung",
+  "germany iptv erfahrungen",
+  "german iptv erfahrung",
   "iptv erfahrungen",
   "iptv erfahrungen deutschland",
   `iptv erfahrungen ${currentYear}`,
-  "bester iptv erfahrungsbericht",
+  "german 4k tv erfahrungen",
   "iptv bewertungen",
   "iptv test erfahrungen",
-  "iptv seriös",
-  "iptv erfahrungen trustpilot",
-  "iptv kundenmeinungen"
+  "iptv seriös"
 ];
 
 const whatsappTrialUrl = "https://wa.me/213550592200?text=Hallo%21%20Ich%20habe%20die%20Erfahrungsberichte%20gelesen%20und%20m%C3%B6chte%20German%20IPTV%20gerne%2024%20Stunden%20testen.";
 ---
 
-<Layout title={title} description={description} canonicalURL={canonical} keywords={keywords} image="/images/pages/iptv-erfahrungen.webp">
+<Layout title={title} description={description} canonicalURL={canonical} keywords={keywords} image="/images/pages/iptv-erfahrungen.webp" includeProductSchema={true}>
   <StickyHeader />
 
   <!-- Hero Review Scorecard Header -->
@@ -41,7 +40,7 @@ const whatsappTrialUrl = "https://wa.me/213550592200?text=Hallo%21%20Ich%20habe%
       </div>
 
       <h1 class="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight max-w-4xl mx-auto mb-6">
-        IPTV Erfahrungen {currentYear} — <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-rose-500 to-[#DC2626]">Echte Erfahrungsberichte</span>
+        4K German IPTV Erfahrungen {currentYear} — <span class="text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-rose-500 to-[#DC2626]">Echte Bewertungen</span>
       </h1>
 
       <p class="text-base sm:text-lg text-gray-300 max-w-2xl mx-auto mb-10 leading-relaxed">
@@ -176,12 +175,6 @@ const whatsappTrialUrl = "https://wa.me/213550592200?text=Hallo%21%20Ich%20habe%
       </div>
     </div>
   </section>
-
-  <!-- Pricing -->
-  <PricingCard />
-
-  <!-- FAQ -->
-  <FAQSection />
 
   <!-- Footer -->
   <Footer />

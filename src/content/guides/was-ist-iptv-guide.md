@@ -1,7 +1,8 @@
 ---
-title: "Was ist IPTV? Der Komplette Guide für Einsteiger (2026)"
-description: "Was ist IPTV, wie funktioniert es und welche Vorteile bietet modernes Internet-Fernsehen gegenüber Kabel & Satellit? Der ultimative Ratgeber für Deutschland."
+title: "Was ist IPTV & wie funktioniert es? Einfach erklärt (2026)"
+description: "Was ist IPTV und wie funktioniert Internet-Fernsehen? Alle Vorteile gegenüber Kabel & Satellit, Voraussetzungen, Geräte & Kosten in 3 Minuten verständlich erklärt."
 pubDate: 2026-01-20
+updatedDate: 2026-12-15
 author: "Redaktion German IPTV"
 image: "/images/guides/was-ist-iptv-guide.webp"
 imageAlt: "Was ist IPTV? Umfassender Einsteiger-Guide zur Funktionsweise von Internetfernsehen, EPG und Playlists"

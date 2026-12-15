@@ -2,12 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import StickyHeader from '../components/StickyHeader.astro';
 import PricingCard from '../components/PricingCard.astro';
-import FeatureGrid from '../components/FeatureGrid.astro';
-import ProcessSteps from '../components/ProcessSteps.astro';
-import SupportedDevices from '../components/SupportedDevices.astro';
-import UserReviewsSection from '../components/UserReviewsSection.astro';
-import FAQSection from '../components/FAQSection.astro';
-import CTASection from '../components/CTASection.astro';
 import Footer from '../components/Footer.astro';
 import FloatingWhatsApp from '../components/FloatingWhatsApp.astro';
 import ExitPopup from '../components/ExitPopup.astro';
@@ -15,8 +9,8 @@ import LiveScores from '../components/LiveScores.astro';
 import { ShoppingCart, ShieldCheck, Zap, CreditCard, Lock, CheckCircle2, MessageCircle, Clock, Tv, ListFilter } from 'lucide-astro';
 import { currentYear } from '../utils/date';
 
-const title = `IPTV Kaufen ab 8 € — Deutsches IPTV Abo, M3U Line & PayPal (${currentYear})`;
-const description = `IPTV kaufen & abonnieren: Deutsches IPTV mit PayPal Käuferschutz. 12 Monate für 55 € inkl. gratis Player, M3U & Xtream Codes für Smart TV & Fire Stick. 24h Testline gratis!`;
+const title = `IPTV Kaufen ab 8 € — Smart IPTV, M3U Line & PayPal (${currentYear})`;
+const description = `Smart IPTV & M3U Line kaufen mit PayPal Käuferschutz: 12 Monate für 55 € inkl. Xtream Codes für Smart TV, Fire TV & iOS. Sofortige Freischaltung & 24h Testline gratis!`;
 const canonical = "https://germaniptv.cloud/iptv-kaufen/";
 
 const keywords = [
@@ -379,23 +373,27 @@ const faqSchema = {
     </div>
   </section>
 
-  <!-- Feature Grid -->
-  <FeatureGrid />
-
-  <!-- Process Steps -->
-  <ProcessSteps />
-
-  <!-- Devices -->
-  <SupportedDevices />
-
-  <!-- Reviews -->
-  <UserReviewsSection />
-
-  <!-- FAQ Section -->
-  <FAQSection />
-
-  <!-- Bottom Call to Action -->
-  <CTASection />
+  <!-- Unique Checkout & M3U FAQ (Matches Page FAQPage Schema) -->
+  <section class="py-16 bg-[#0B0C10] border-t border-white/[0.06]">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-white text-center mb-10">
+        Häufige Fragen zu Smart IPTV &amp; M3U Line Kauf
+      </h2>
+      <div class="space-y-4">
+        {faqSchema.mainEntity.map((item) => (
+          <details class="group bg-[#12141D] border border-white/[0.08] rounded-xl p-5 open:border-[#DC2626]/40 transition-all">
+            <summary class="flex justify-between items-center font-bold text-white text-base cursor-pointer list-none">
+              <span>{item.name}</span>
+              <span class="text-[#DC2626] transition-transform duration-200 group-open:rotate-180">▼</span>
+            </summary>
+            <p class="mt-3 text-sm text-gray-300 leading-relaxed border-t border-white/5 pt-3">
+              {item.acceptedAnswer.text}
+            </p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
 
   <!-- Footer -->
   <Footer />
